@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Trust Lens Framework: Building Organizational Trust Through Systems - TAG</title>
+    <meta name="description" content="The Trust Lens Framework: Building Organizational Trust Through Systems">
+    
+    <!-- Preload critical fonts -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" as="style">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://d2xsxph8kpxj0f.cloudfront.net/310519663397493018/behwqDBXQJFSAV5v6UzR8C/favicon-tag_4723be1e.png">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --turquoise: #00af8d;
+            --neon-green: #94ce15;
+            --orange: #e84005;
+            --yellow: #efa726;
+            --dark-blue: #181921;
+            --blue-gray: #99aaa6;
+            --white: #ffffff;
+            --text-dark: #859390;
+            --font-family: 'Antipasto', 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--dark-blue);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--dark-blue);
+            padding: 1rem 0;
+            position: relative;
+            z-index: 50;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .top-bar-logo {
+            height: 1.5rem;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+            display: block;
+            line-height: 1;
+        }
+
+        .top-bar-logo:hover {
+            opacity: 1;
+        }
+
+        /* Navbar Container - Sticky */
+        #navbar-container {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        /* Navigation */
+        nav {
+            position: relative;
+            background-color: var(--white);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            padding-left: 10%;
+        }
+
+        .nav-logo {
+            height: 3rem;
+        }
+
+        .nav-logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            margin-left: -11%;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            list-style: none;
+            margin-left: auto;
+            margin-right: -2%;
+        }
+
+        .nav-links a {
+            color: var(--dark-blue);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--turquoise);
+        }
+
+        .nav-links .dropdown {
+            position: relative;
+        }
+
+        .nav-links .dropdown-btn {
+            background: none;
+            border: none;
+            color: var(--dark-blue);
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: color 0.3s;
+            padding: 0;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+
+        .nav-links .dropdown-btn:hover {
+            color: var(--turquoise);
+        }
+
+        .dropdown-icon {
+            width: 1rem;
+            height: 1rem;
+            display: inline-block;
+            margin-left: 0.3rem;
+            vertical-align: middle;
+        }
+
+        .nav-separator {
+            width: 1px;
+            height: 1.5rem;
+            background-color: var(--blue-gray);
+            opacity: 0.3;
+            list-style: none;
+        }
+
+        .nav-links .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 0.5rem);
+            left: 0;
+            background-color: var(--white);
+            border: 1px solid var(--blue-gray);
+            border-radius: 0.5rem;
+            min-width: 200px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .nav-links .dropdown-menu::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 0;
+            right: 0;
+            height: 10px;
+        }
+
+        .nav-links .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--dark-blue);
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links .dropdown-menu a:hover {
+            background-color: #f0f0f0;
+            color: var(--turquoise);
+        }
+
+        .contact-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            background-color: var(--orange);
+            color: var(--white);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 5, 0.3);
+        }
+
+        /* PAGE CONTENT */
+        .page-content {
+            padding-top: 2rem;
+        }
+
+        /* HEADER NAVIGATION */
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .nav-back {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--turquoise);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .nav-back:hover {
+            gap: 1rem;
+        }
+
+        .case-counter {
+            color: var(--blue-gray);
+            font-size: 0.9rem;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            height: 500px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(24, 25, 33, 0.6);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            padding: 3rem;
+            color: var(--white);
+        }
+
+        .case-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        /* PROJECT DETAILS BOX */
+        .project-details {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 2rem;
+            height: fit-content;
+            transition: all 0.3s;
+        }
+
+        .project-details:hover {
+            border-color: var(--turquoise);
+            box-shadow: 0 0 20px rgba(0, 175, 141, 0.2);
+        }
+
+        .project-details h3 {
+            color: var(--orange);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .detail-item {
+            margin-bottom: 2rem;
+        }
+
+        .detail-label {
+            color: var(--blue-gray);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .detail-value {
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* TECH STACK */
+        .tech-stack {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+            transition: all 0.3s;
+        }
+
+        .tech-stack:hover {
+            border-color: var(--turquoise);
+            box-shadow: 0 0 20px rgba(0, 175, 141, 0.2);
+        }
+
+        .tech-stack h3 {
+            color: var(--orange);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tech-icons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tech-icon {
+            width: 3rem;
+            height: 3rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .tech-icon:hover {
+            background: rgba(0, 175, 141, 0.1);
+            border-color: var(--turquoise);
+        }
+
+        /* CONTENT COLUMN */
+        .content-column {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .content-section {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .section-icon {
+            width: 3rem;
+            height: 3rem;
+            min-width: 3rem;
+            background: rgba(0, 175, 141, 0.1);
+            border: 1px solid rgba(0, 175, 141, 0.3);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-icon svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            fill: var(--turquoise);
+        }
+
+        .section-content h2 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-content p {
+            color: var(--text-dark);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            padding: 0 2rem;
+        }
+
+        .section-content h1,
+        .section-content h2,
+        .section-content h3 {
+            padding: 0 2rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-content h1 {
+            font-size: 2rem;
+            color: var(--white);
+        }
+
+        .section-content h3 {
+            font-size: 1.3rem;
+            color: var(--white);
+        }
+
+        /* Article Images Grid */
+        .article-image {
+            max-width: 100%;
+            height: auto;
+            margin: 0.5rem;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .section-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .images-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 2rem;
+            max-width: calc(100% - 4rem);
+        }
+
+        .images-grid .article-image {
+            width: 100%;
+            height: auto;
+            margin: 0;
+        }
+
+        .section-content ul {
+            padding: 0 2rem 0 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-content li {
+            margin-bottom: 0.8rem;
+            line-height: 1.8;
+        }
+
+        .section-content table {
+            margin: 1.5rem 2rem;
+            width: calc(100% - 4rem);
+            border-collapse: collapse;
+        }
+
+        .section-content table th,
+        .section-content table td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-content table th {
+            background-color: rgba(0, 175, 141, 0.1);
+            color: var(--turquoise);
+            font-weight: 600;
+        }
+
+        .section-content a {
+            color: var(--turquoise);
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .section-content a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* RESULTS SECTION */
+        .results-section {
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .results-section h2 {
+            color: var(--white);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .result-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .result-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--turquoise);
+            box-shadow: 0 0 20px rgba(0, 175, 141, 0.2);
+            transform: translateY(-8px);
+        }
+
+        .result-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 0.5rem;
+        }
+
+        .result-label {
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        /* NAVIGATION SECTION */
+        .navigation-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 4rem;
+            margin-bottom: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-button {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-button:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--turquoise);
+            box-shadow: 0 0 20px rgba(0, 175, 141, 0.2);
+        }
+
+        .nav-button.prev {
+            justify-content: flex-start;
+        }
+
+        .nav-button.next {
+            justify-content: flex-end;
+        }
+
+        .nav-label {
+            font-size: 0.85rem;
+            color: var(--blue-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-top: 0.5rem;
+        }
+
+        .nav-arrow {
+            font-size: 1.5rem;
+            color: var(--neon-green);
+            transition: all 0.3s;
+        }
+
+        .nav-button.prev:hover .nav-arrow {
+            transform: translateX(-5px);
+        }
+
+        .nav-button.next:hover .nav-arrow {
+            transform: translateX(5px);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .results-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-meta {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .navigation-section {
+                grid-template-columns: 1fr;
+            }
+
+            .header-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                height: 300px;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero-content {
+                padding: 1.5rem;
+            }
+        }
+
+        /* FOOTER STYLES */
+        footer {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-section a {
+            display: block;
+            margin-bottom: 0.75rem;
+            color: var(--blue-gray);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--turquoise);
+        }
+
+        .footer-logo {
+            height: 3rem;
+            width: auto;
+            margin-bottom: 1rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom-links a {
+            color: var(--blue-gray);
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: color 0.3s;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--turquoise);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: var(--blue-gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--blue-gray);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--blue-gray);
+        }
+
+        .footer-logo {
+            height: 3rem;
+            width: auto;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        /* ===== RESPONSIVE OPTIMIZATION (PANTALLAS GRANDES) ===== */
+        /* IMPORTANTE: 1440x900 es INTOCABLE. Estos cambios solo aplican a pantallas > 1440px */
+
+        @media (min-width: 1600px) {
+            .proof-elements { padding: 8rem 0; }
+            .problems { padding: 8rem 0; }
+            .video-section { padding: 8rem 0; }
+            .meets-guide { padding: 8rem 0; }
+            .tech-stack { padding: 8rem 0; }
+            .insights { padding: 8rem 0; }
+            .hero-image { max-width: 110%; }
+            .hero-pattern { max-width: 110%; }
+            .problems h2, .video-section h2, .meets-guide h2, .insights h2 { font-size: 3.2rem; }
+            .tech-stack h2 { font-size: 2.8rem; }
+        }
+
+        @media (min-width: 1920px) {
+            .proof-elements { padding: 10rem 0; }
+            .problems { padding: 10rem 0; }
+            .video-section { padding: 10rem 0; }
+            .meets-guide { padding: 10rem 0; }
+            .tech-stack { padding: 10rem 0; }
+            .insights { padding: 10rem 0; }
+            .problems h2, .video-section h2, .meets-guide h2, .insights h2 { font-size: 3.5rem; }
+        }
+    </style>
+    <!-- Mobile styles - loaded after inline styles to ensure proper override -->
+    <link rel="stylesheet" href="navbar-mobile-styles.css?v=2">
+</head>
+<body>
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-content">
+            <a href="https://aimcollab.com/" target="_blank" rel="noopener noreferrer">
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663397493018/behwqDBXQJFSAV5v6UzR8C/logo-aim_f30714c3.webp" alt="AIM" class="top-bar-logo">
+            </a>
+            <a href="https://www.bigaps.com/" target="_blank" rel="noopener noreferrer">
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663397493018/behwqDBXQJFSAV5v6UzR8C/logo-big_89fdd27e.png" alt="BIG" class="top-bar-logo">
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- NAVIGATION DESKTOP ONLY -->
+<nav>
+    <div class="container">
+        <div class="nav-content">
+            <a href="index.html" class="nav-logo-link" id="nav-logo-link">
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663397493018/behwqDBXQJFSAV5v6UzR8C/PrimarylogoTAGforclearbackground_e4900ec5.png" alt="TAG" class="nav-logo">
+            </a>
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <button class="dropdown-btn">Services <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                    <div class="dropdown-menu">
+                        <a href="systems-architecture.html" id="nav-systems-arch">Systems Architecture</a>
+                        <a href="talent-capability.html" id="nav-talent-cap">Talent Capability</a>
+                        <a href="workflow-automation.html" id="nav-workflow-auto">Workflow Automation</a>
+                        <a href="fractional-services.html" id="nav-fractional">Fractional Services</a>
+                    </div>
+                </li>
+                <li><a href="our-work.html" id="nav-our-work">Our Work</a></li>
+                <li class="dropdown">
+                    <button class="dropdown-btn">Insights <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                    <div class="dropdown-menu">
+                        <a href="our-thinking.html" id="nav-our-thinking">Our Thinking</a>
+                        <a href="tag-in-action.html" id="nav-tag-in-action">TAG in Action</a>
+                    </div>
+                </li>
+                <li><a href="about.html" id="nav-about">About</a></li>
+                <li class="nav-separator"></li>
+                <li><a href="contact.html" id="nav-contact-link"><button class="contact-btn" id="nav-contact">Contact</button></a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content">
+        <div class="container">
+            <!-- HEADER NAVIGATION -->
+            <div class="header-nav">
+                <a href="our-thinking.html" class="nav-back">← All Articles</a                <span class="article-counter">ARTICLE 4/5</span>            </div>
+
+            <!-- HERO SECTION -->
+            <section class="hero">
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663397493018/behwqDBXQJFSAV5v6UzR8C/article-trust-lens_01ceb53b.jpg" alt="Article Hero" class="hero-image">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <span class="case-badge">ARTICLE 04</span>
+                    <h1>The Trust Lens Framework: Building Organizational Trust Through Systems</h1>
+                    <div class="hero-meta">
+                        <span class="meta-badge">Leadership & Systems</span>
+                        <span class="meta-badge">⏱ 15 min</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MAIN CONTENT -->
+            <div class="main-content">
+                <!-- RIGHT COLUMN: CONTENT -->
+                <div class="content-column">
+                    <!-- THE PROBLEM -->
+                    <div class="content-section">
+                        <div class="section-content">
+<h1>The Trust Lens Framework: Building Organizational Trust Through Systems</h1>
+
+<h3>Trust Is Not Assumed. It Is Designed.</h3>
+<p>Most organizations talk about trust as if it is a cultural aspiration. Leaders say trust matters. Teams say they want more trust. Organizations list trust as a value. Yet the same organizations often have no disciplined way to see it, measure it, strengthen it, or understand where it is breaking down.</p>
+
+<p>When trust remains invisible, leaders are forced to interpret it through emotion, personality, history, or instinct. One person is labeled resistant. Another is seen as difficult. A team is described as misaligned. A department is called political. These labels may feel useful, but they rarely reveal the system underneath the behavior.</p>
+
+<p>TAG’s view is different.</p>
+
+<p>Trust is not a feeling leaders hope for. It is a leadership variable. It can be observed. It can be evaluated. It can be strengthened. It can also be weakened by unclear expectations, poor communication, inconsistent standards, misaligned systems, and decisions that create uncertainty faster than understanding.</p>
+
+<p>That is why TAG created the Trust Lens Framework.</p>
+
+<p>The Trust Lens Framework is a leadership framework that makes trust visible, measurable, and actionable by evaluating personal responsibility, initiative, and performance potential at the individual, team, and enterprise levels.</p>
+
+<p>The framework exists because trust cannot be governed while it remains vague. Leaders need a way to move beyond general statements and into disciplined diagnosis. They need to know whether trust is breaking down because personal responsibility is weak, initiative is missing, performance potential is constrained, team cohesion is fractured, or enterprise systems are creating confusion.</p>
+<p>Trust becomes useful when it becomes inspectable.</p>
+<h3>The Evidence: Trust Shapes Change, Confidence, and Adoption</h3>
+<p>The business case for trust is clear. Gallup reports that when employees strongly agree their leaders take three specific trust-building actions, 95% fully trust their leaders. That statistic matters because it demonstrates that trust responds to leadership behavior. It is not random. It is not only relational history. It is affected by what leaders communicate, how they create confidence, and whether people can see a credible path forward.</p>
+
+<p>The same Gallup research shows the cost of weak leadership trust during change. Only 18% of employees strongly agree that leaders help them see how today’s changes will affect their organization, and only two in ten employees feel highly confident in their leaders’ ability to manage emerging challenges. These are not merely communication issues. They are trust-system signals. When people cannot see how change affects them, trust weakens because the future feels unmanaged.</p>
+
+<p>Edelman’s 2024 Trust Barometer reinforces the point. Edelman reports that business is the most trusted institution to introduce innovation, but also states that respondents believe by nearly a two-to-one margin that innovation is poorly managed. Edelman’s conclusion is structurally important: mismanaged innovation can produce backlash as easily as progress, and implementation is as important as invention.</p>
+
+<p>This is exactly where trust becomes a leadership discipline. AI, automation, new operating models, role redesign, talent changes, and market pressure all require trust. People do not adopt change simply because it is announced. They adopt change when they understand it, believe the leadership system is credible, and see a path for their own contribution.</p>
+
+<table>
+<thead>
+<tr>
+<th>Trust Signal</th>
+<th>Evidence</th>
+<th>Leadership Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trust rises when leadership actions are visible</td>
+<td>95% fully trust leaders when key leadership trust actions are strongly present.</td>
+<td>Trust is shaped by disciplined leadership behavior.</td>
+</tr>
+<tr>
+<td>Change confidence is weak</td>
+<td>Only two in ten employees feel highly confident in leaders managing emerging challenges.</td>
+<td>People need clarity before they can commit.</td>
+</tr>
+<tr>
+<td>Change explanation is limited</td>
+<td>Only 18% strongly agree leaders help them see how today’s changes affect the organization.</td>
+<td>Trust weakens when change remains abstract.</td>
+</tr>
+<tr>
+<td>Innovation can create backlash</td>
+<td>Edelman reports innovation is widely seen as poorly managed.</td>
+<td>Adoption requires trust, understanding, and agreement.</td>
+</tr>
+</tbody>
+</table>
+
+<p>Trust is not separate from performance. Trust is one of the conditions that allows performance to become sustainable.</p>
+<h3>The Core Model: The Trust Triangle</h3>
+<p>At the center of the Trust Lens Framework is the Trust Triangle. Trust strengthens when three elements operate together: personal responsibility, initiative, and performance potential. Trust weakens when any one of the three is missing or out of balance.</p>
+
+<p>Personal responsibility is the willingness of individuals to own their actions, decisions, commitments, and contribution without deflection or excuse. It is not imposed from the outside through pressure. It is activated when expectations are clear, support is visible, and people understand that they are responsible for how they show up inside the system.</p>
+
+<p>Initiative is the proactive choice to contribute, solve problems, and move the organization forward without waiting to be told. TAG also connects initiative to innovation because improvement requires forward movement. A person who waits passively in a changing system may not be resisting in an obvious way, but they may still be slowing adaptation.</p>
+
+<p>Performance potential is the consistent ability to deliver meaningful results aligned with organizational goals. It is not activity. It is not effort alone. It is the potential to create value in the role as the work evolves.</p>
+
+<table>
+<thead>
+<tr>
+<th>Trust Triangle Element</th>
+<th>What It Reveals</th>
+<th>Risk When Weak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Personal Responsibility</td>
+<td>Whether the person owns contribution, behavior, and commitments.</td>
+<td>Blame, excuse-making, dependence, avoidance.</td>
+</tr>
+<tr>
+<td>Initiative</td>
+<td>Whether the person moves toward problems, improvement, and change.</td>
+<td>Passivity, resistance, waiting, stagnation.</td>
+</tr>
+<tr>
+<td>Performance Potential</td>
+<td>Whether the person can create meaningful value as role demands evolve.</td>
+<td>Effort without result, capability mismatch, stalled growth.</td>
+</tr>
+</tbody>
+</table>
+
+<p>The triangle prevents leaders from using trust as a general impression. A leader may like someone but still see low initiative. A leader may respect someone’s work ethic but see limited performance potential for a changing role. A leader may see strong capability but weak personal responsibility. Each pattern requires a different leadership response.</p>
+
+<p>This is why trust must be made visible. Without a framework, leaders collapse multiple issues into one vague conclusion: “I trust them” or “I do not trust them.” That is not precise enough for serious leadership.</p>
+<h3>The Three Trust Lenses</h3>
+<p>The Trust Lens Framework evaluates trust through three lenses: individual trustworthiness, team cohesion, and enterprise alignment. These lenses matter because trust exists at multiple levels at once. A person may be trustworthy, but the team may lack cohesion. A team may trust each other, but enterprise systems may create confusion. An organization may speak about trust while its decision practices undermine it.</p>
+
+<p>Individual trustworthiness examines how personal responsibility, initiative, and performance potential show up at the person level. This lens helps leaders distinguish between character, capability, and system support. It protects leaders from overgeneralizing and helps them respond accurately.</p>
+
+<p>Team cohesion examines how trust operates between people. It asks whether people collaborate, share information, support each other, and align around shared outcomes. Psychological safety research matters here because people must be able to speak honestly before trust can become practical. Google’s work on team effectiveness identified psychological safety as a critical factor in effective teams because people need to feel safe enough to contribute, admit uncertainty, and take interpersonal risks.</p>
+
+<p>Enterprise alignment examines whether leadership practices, systems, and decision standards reinforce or undermine trust at scale. This is where many organizations miss the issue. They try to fix trust through communication while leaving unclear roles, overloaded systems, poor decision rights, inconsistent standards, or misaligned incentives in place.</p>
+
+<table>
+<thead>
+<tr>
+<th>Lens</th>
+<th>Primary Question</th>
+<th>Leadership Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Individual Trustworthiness</td>
+<td>Can this person be trusted to own, contribute, improve, and perform?</td>
+<td>Guides development, role fit, support, and responsibility decisions.</td>
+</tr>
+<tr>
+<td>Team Cohesion</td>
+<td>Can this team rely on one another to communicate, collaborate, and solve problems?</td>
+<td>Reveals friction, silence, fragmentation, and relationship constraints.</td>
+</tr>
+<tr>
+<td>Enterprise Alignment</td>
+<td>Do our systems make trust easier or harder to sustain?</td>
+<td>Identifies structural causes of distrust, confusion, and resistance.</td>
+</tr>
+</tbody>
+</table>
+
+<p>This multi-level view is essential because leaders often attempt to solve enterprise problems at the individual level. A person is blamed for disengagement when the operating system is unclear. A team is blamed for resistance when change has not been made understandable. A manager is blamed for communication when decision rights are poorly designed.</p>
+
+<p>The Trust Lens prevents the wrong problem from receiving the wrong solution.</p>
+<h3>The Trust Index: Making Trust Inspectable</h3>
+<p>The Trust Index translates the framework into measurable insight. Each lens is evaluated across the three elements of the Trust Triangle: personal responsibility, initiative, and performance potential. The result is a clearer view of trust health at the individual, team, and organizational levels.</p>
+
+<p>This matters because leaders need more than stories. Stories reveal experience, but they can also be incomplete. Perception matters, but perception is not always reality. Data matters, but numbers without context can mislead. The Trust Index creates a structured way to combine observation, evidence, leadership judgment, and system diagnosis.</p>
+
+<p>Trust becomes inspectable, not subjective.</p>
+
+<p>The goal is not to reduce people to a score. The goal is to reveal patterns leaders can act on. If personal responsibility is high but initiative is low, the issue may be confidence, permission, workload, or unclear decision rights. If initiative is high but performance potential is low, the person may need training, coaching, role redesign, or a different path. If individual scores are strong but enterprise alignment is low, the issue is likely systemic rather than personal.</p>
+
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Possible Interpretation</th>
+<th>Systems-First Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High responsibility, low initiative</td>
+<td>The person owns work but may not feel permission or clarity to move beyond assigned tasks.</td>
+<td>Clarify decision rights, improvement expectations, and safe-to-act boundaries.</td>
+</tr>
+<tr>
+<td>High initiative, low performance potential</td>
+<td>The person wants to contribute but may lack capability, role fit, or support.</td>
+<td>Diagnose skill, training, system constraints, and role design.</td>
+</tr>
+<tr>
+<td>High individual trust, low team cohesion</td>
+<td>Good people are operating inside weak collaboration structures.</td>
+<td>Inspect communication, handoffs, shared goals, and meeting rhythms.</td>
+</tr>
+<tr>
+<td>Strong team trust, weak enterprise alignment</td>
+<td>The team works well locally but is constrained by organizational systems.</td>
+<td>Redesign cross-functional flow, decision standards, and leadership visibility.</td>
+</tr>
+</tbody>
+</table>
+
+<p>This is where TAG’s systems-first posture matters. Trust data should never be used as a weapon. It should be used as a visibility tool. The purpose is not to shame people. The purpose is to reveal where trust is being strengthened, where it is being strained, and what must be designed next.</p>
+<h3>Trust, Communication, and Agreement</h3>
+<p>Trust becomes operational through communication. When misalignment appears, the leader’s first instinct often determines whether trust strengthens or weakens.</p>
+
+<p>The Trust Communication Framework gives leaders a disciplined sequence: trust, understanding, and agreement. Leaders do not skip levels.</p>
+
+<p>At the first level, the leader communicates with trust. The leader assumes positive intent and believes people are acting in good faith unless evidence shows otherwise. This does not mean standards disappear. It means the leader chooses a posture that keeps reality available.</p>
+
+<p>At the second level, the leader seeks understanding. When misalignment is detected, the leader does not explain, correct, or defend too early. The mandatory question becomes: How does the other person understand this situation, and what do they believe to be true?</p>
+
+<p>At the third level, the leader converts understanding into agreement. The mandatory question becomes: What agreement needs to be reached before this conversation can move forward? Agreement may be a decision, a next step, a shared conclusion, or a clear escalation point.</p>
+
+<p>This sequence matters because trust without understanding creates false alignment. Understanding without agreement creates discussion without progress. Agreement transforms understanding into action.</p>
+
+<p>For leaders, this is not merely a communication technique. It is a trust-preservation discipline.</p>
+<h3>Trust and Change: Why AI and Automation Increase the Requirement</h3>
+<p>The Trust Lens becomes more important as change accelerates. AI and automation are not just tools. They change work, roles, expectations, learning requirements, and decision speed. They can remove friction and create capacity, but they can also create uncertainty if people do not understand what is changing and why.</p>
+
+<p>The World Economic Forum’s Future of Jobs work has repeatedly emphasized that skills disruption, reskilling, and changing work demands are central issues for employers. In that environment, trust becomes an adoption requirement. People must believe the organization is not simply installing technology over them, but redesigning work with enough clarity for them to contribute.</p>
+
+<p>Edelman’s trust research makes the same point in market language: innovation is not accepted simply because it exists. People are more likely to embrace innovation when they feel a sense of control over how it affects their lives. That finding is highly relevant inside organizations. Employees need visibility, voice, and clarity. Without those, innovation can trigger resistance even when the business case is sound.</p>
+
+<p>This is why TAG does not treat resistance as a personality flaw by default. Resistance can be a trust signal. It can indicate unclear purpose, poor communication, insufficient understanding, lack of involvement, or a system that has asked people to change without giving them a believable path.</p>
+<p>A Trust Lens leader does not start with blame. They start with diagnosis.</p>
+<h3>MEACT: How Trust Is Strengthened Through the Right Support</h3>
+<p>The Trust Lens also clarifies the role of MEACT specialists. Trust is not strengthened by one form of support alone. It may require mentoring, educating, advising, coaching, and training in different combinations.</p>
+
+<p>A MEACT specialist approaches trust systems-first. They do not simply motivate leaders to be more trusting or tell teams to communicate better. They help leaders see where trust is breaking down, why it is breaking down, and which intervention will create the greatest improvement.</p>
+
+<table>
+<thead>
+<tr>
+<th>MEACT Mode</th>
+<th>Trust Lens Application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mentoring</td>
+<td>Supports leadership maturity, restraint, and trust-first posture.</td>
+</tr>
+<tr>
+<td>Educating</td>
+<td>Teaches the Trust Triangle, trust lenses, and trust-system logic.</td>
+</tr>
+<tr>
+<td>Advising</td>
+<td>Helps leaders interpret trust patterns and redesign systems that weaken trust.</td>
+</tr>
+<tr>
+<td>Coaching</td>
+<td>Develops the leader’s ability to conduct trust-building conversations.</td>
+</tr>
+<tr>
+<td>Training</td>
+<td>Builds repeatable behaviors, standards, and tools for applying the framework.</td>
+</tr>
+</tbody>
+</table>
+
+<p>This is different from traditional consulting or generic leadership coaching. TAG is not trying to inspire leaders to value trust. TAG is helping leaders govern trust as a performance variable.</p>
+<h3>The Leadership Shift: From Trust as Culture to Trust as Design</h3>
+<p>If a leader talks about the importance of culture while ignoring the systems that shape trust, the conversation is incomplete. Strong cultures are the result of strong systems that support capability development, communication, personal responsibility, initiative, and performance success.</p>
+<p>Trust is one of those systems.</p>
+
+<p>The Trust Lens Framework gives leaders a way to stop guessing. It shows them where trust is strong, where it is strained, and whether the issue is individual, relational, or structural. It allows leaders to act with precision rather than assumption.</p>
+
+<p>This is especially important when leaders must make difficult decisions. Sometimes a person is not aligned with the organization’s values or requirements. Sometimes performance potential does not match role demands. Sometimes trust has been broken by dishonesty or serious misconduct. The Trust Lens does not avoid these truths. It makes them clearer.</p>
+
+<p>But when people have been selected well, when values are aligned, and when performance is still not where it needs to be, TAG’s first question remains systems-first: What is preventing this person, team, or organization from succeeding?</p>
+
+<p>That question protects the leader from blame and protects the system from ignorance.</p>
+<h3>Closing: Trust Becomes a Leadership Discipline</h3>
+<p>Trust is too important to leave in the language of hope. It must become visible. It must become measurable. It must become actionable.</p>
+
+<p>The Trust Lens Framework does not make trust mechanical. It makes trust governable. It gives leaders a disciplined way to evaluate personal responsibility, initiative, and performance potential across individuals, teams, and the enterprise. It connects human behavior to operating design.</p>
+
+<p>When trust is visible, leaders can strengthen it. When trust is measurable, leaders can track it. When trust is actionable, leaders can protect performance through design instead of reacting through pressure.</p>
+
+<p>Trust is not assumed. It is designed.</p>
+
+<p>Design systems. Align talent. Performance follows.</p>
+<h3>References</h3>
+<p><a href="https://www.gallup.com/workplace/473738/why-trust-leaders-faltering-gain-back.aspx" target="_blank">\[1\] Gallup — Why Trust in Leaders Is Faltering and How to Gain It Back</a>
+<a href="https://www.edelman.com/trust/2024/trust-barometer" target="_blank">\[2\] Edelman — 2024 Trust Barometer</a>
+<a href="https://rework.withgoogle.com/guides/understanding-team-effectiveness/steps/introduction/" target="_blank">\[3\] Google re:Work — Understand Team Effectiveness</a>
+<a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank">\[4\] World Economic Forum — The Future of Jobs Report 2025</a></p>
+
+<!-- NAVIGATION SECTION -->
+            <div class="navigation-section">
+                <a href="article-triforce-leadership.html" class="nav-button prev">
+                    <div style="text-align: left;">
+                        <div class="nav-label">← Previous</div>
+                        <div class="nav-title">The TriForce Leadership Discipline: Personal Responsibility, Initiative, and Performance</div>
+                    </div>
+                </a>
+                <a href="article-statistics-decoded.html" class="nav-button next">
+                    <div style="text-align: right;">
+                        <div class="nav-label">Next →</div>
+                        <div class="nav-title">Statistics Decoded: Understanding Data for Better Decisions</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 9: Footer -->
+            <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <a href="index.html">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663397493018/RtUPfWsgEAaldZbl.png" alt="TAG" class="footer-logo">
+                </a>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <a href="systems-architecture.html">Systems Architecture</a>
+                <a href="talent-capability.html">Talent Capability</a>
+                <a href="workflow-automation.html">Workflow Automation</a>
+                <a href="fractional-services.html">Fractional Services</a>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <a href="our-work.html">Our Work</a>
+                <a href="our-thinking.html">Our Thinking</a>
+                <a href="tag-in-action.html">TAG in action</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 TAG. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+    <script src="dropdown-handler.js"></script>
+</body>
+</html>

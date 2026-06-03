@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workflow Automation - TAG</title>
+    <meta name="description" content="Workflow Automation - TAG">
+    
+    <!-- Preload critical fonts -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" as="style">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://d2xsxph8kpxj0f.cloudfront.net/310519663397493018/behwqDBXQJFSAV5v6UzR8C/favicon-tag_4723be1e.png">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --turquoise: #00af8d;
+            --neon-green: #94ce15;
+            --orange: #e84005;
+            --yellow: #efa726;
+            --dark-blue: #181921;
+            --blue-gray: #99aaa6;
+            --white: #ffffff;
+            --text-dark: #859390;
+            --font-family: 'Antipasto', 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--dark-blue);
+            padding: 1rem 0;
+            position: relative;
+            z-index: 50;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .top-bar-logo {
+            height: 1.5rem;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+            display: block;
+            line-height: 1;
+        }
+
+        .top-bar-logo:hover {
+            opacity: 1;
+        }
+
+        /* Navbar Container - Sticky */
+        #navbar-container {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        /* Navigation */
+        nav {
+            position: relative;
+            background-color: var(--white);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            
+        }
+
+        .nav-logo {
+            height: 3rem;
+        }
+
+        .nav-logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            list-style: none;
+            margin-left: auto;
+            
+        }
+
+        .nav-links a {
+            color: var(--dark-blue);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--turquoise);
+        }
+
+        .nav-links .dropdown {
+            position: relative;
+        }
+
+        .nav-links .dropdown-btn {
+            background: none;
+            border: none;
+            color: var(--dark-blue);
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: color 0.3s;
+            padding: 0;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+
+        .nav-links .dropdown-btn:hover {
+            color: var(--turquoise);
+        }
+
+        .dropdown-icon {
+            width: 1rem;
+            height: 1rem;
+            display: inline-block;
+            margin-left: 0.3rem;
+            vertical-align: middle;
+        }
+
+        .nav-separator {
+            width: 1px;
+            height: 1.5rem;
+            background-color: var(--blue-gray);
+            opacity: 0.3;
+            list-style: none;
+        }
+
+        .nav-links .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 0.5rem);
+            left: 0;
+            background-color: var(--white);
+            border: 1px solid var(--blue-gray);
+            border-radius: 0.5rem;
+            min-width: 200px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .nav-links .dropdown-menu::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 0;
+            right: 0;
+            height: 10px;
+        }
+
+        .nav-links .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--dark-blue);
+            text-decoration: none;
+            transition: background-color 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .nav-links .dropdown-menu a:hover {
+            background-color: rgba(153, 170, 166, 0.1);
+            color: var(--turquoise);
+        }
+
+        .contact-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            background-color: var(--orange);
+            color: var(--white);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 5, 0.3);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background-image: linear-gradient(to right, var(--neon-green) 0%, var(--neon-green) 45%, rgba(148, 206, 21, 0.6) 65%, rgba(148, 206, 21, 0) 90%), url('https://d2xsxph8kpxj0f.cloudfront.net/310519663397493018/behwqDBXQJFSAV5v6UzR8C/Gemini_Generated_Image_c20h2kc20h2kc20h_24ba75d0.png');
+            background-size: auto, 120% cover;
+            background-position: 0 0, 30% center;
+            color: var(--white);
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: 1;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .hero-text {
+            padding: 3rem 0;
+            padding-left: 0;
+            max-width: 550px;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.35;
+            margin-bottom: 1.5rem;
+            margin-right: 30px;
+            word-spacing: 0.05em;
+        }
+
+        .hero p {
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            margin-right: 30px;
+            opacity: 0.95;
+            line-height: 1.5;
+        }
+
+        /* Media queries para mantener 4 líneas en título y 3 en texto */
+        @media (max-width: 1600px) {
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+            .hero p {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 0.88rem;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .hero p {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .hero p {
+                font-size: 0.82rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .hero p {
+                font-size: 0.78rem;
+            }
+            .hero-text {
+                max-width: 100%;
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        .hero-btn {
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            background-color: var(--orange);
+            color: var(--white);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 175, 141, 0.3);
+        }
+
+        .hero-btn-orange {
+            background-color: var(--orange);
+        }
+
+        .hero-btn-orange:hover {
+            box-shadow: 0 4px 12px rgba(239, 167, 38, 0.3);
+        }
+
+        .hero-image {
+            display: none;
+        }
+
+        /* Challenge Blocks Section */
+        .challenge-blocks {
+            background-color: var(--dark-blue);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 390px;
+        }
+
+        .challenge-blocks .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .challenge-heading {
+            text-align: center;
+            margin-bottom: 0;
+            display: none;
+        }
+
+        .challenge-heading h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .challenge-heading p {
+            font-size: 1.4rem;
+            color: var(--turquoise);
+            font-weight: 600;
+            margin: 0 auto;
+            line-height: 1.4;
+        }
+
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 0;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(148, 206, 21, 0);
+            border-radius: 12px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .challenge-grid:hover {
+            border-color: var(--neon-green);
+            transform: translateY(-8px);
+            box-shadow: 0 8px 32px rgba(148, 206, 21, 0.15);
+        }
+
+        .challenge-block {
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .challenge-block:hover {
+            transform: none;
+        }
+
+        .challenge-icon {
+            display: none;
+        }
+
+        .challenge-block:nth-child(1) .challenge-icon {
+            display: none;
+        }
+
+        .challenge-block:nth-child(2) .challenge-icon {
+            display: none;
+        }
+
+        .challenge-block:nth-child(3) .challenge-icon {
+            display: none;
+        }
+
+        .challenge-block:nth-child(4) .challenge-icon {
+            display: none;
+        }
+
+        .challenge-stat {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--neon-green);
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .challenge-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .challenge-copy {
+            font-size: 0.8rem;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        @media (min-width: 1400px) {
+            .challenge-blocks .container {
+                max-width: 1350px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .challenge-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .challenge-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                padding: 1.5rem;
+            }
+            
+            .challenge-stat {
+                font-size: 2rem;
+            }
+
+            .challenge-heading h2 {
+                font-size: 1.8rem;
+            }
+
+            .challenge-heading p {
+                font-size: 1rem;
+            }
+        }
+
+        /* Counter animation */
+        @keyframes countUp {
+            from {
+                opacity: 0.5;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .challenge-stat.counting {
+            animation: countUp 0.3s ease-out;
+        }
+
+        /* Problems Section */
+        .problems-section {
+            background-color: #1a1a2e;
+            padding: 5rem 2rem;
+        }
+
+        .problems-section .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .problems-heading {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .problems-section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 3rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .problems-heading p {
+            font-size: 1.4rem;
+            color: var(--turquoise);
+            font-weight: 600;
+            margin: 0 auto;
+            line-height: 1.4;
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .problem-block {
+            background-color: rgba(0, 0, 0, 0.12);
+            padding: 2.5rem 1.5rem;
+            border-radius: 0.5rem;
+            text-align: left;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .problem-block:hover {
+            transform: translateY(-8px);
+        }
+
+        .problem-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 0 1.5rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            background-color: transparent;
+            border-radius: 0.5rem;
+            color: var(--white);
+        }
+
+        .problem-block:nth-child(1) .problem-icon {
+            background-color: transparent;
+            color: var(--white);
+        }
+
+        .problem-block:nth-child(2) .problem-icon {
+            background-color: transparent;
+            color: var(--white);
+        }
+
+        .problem-block:nth-child(3) .problem-icon {
+            background-color: transparent;
+            color: var(--white);
+        }
+
+        .problem-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .problem-subtitle {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--yellow);
+            margin-bottom: 1rem;
+        }
+
+        .problem-description {
+            font-size: 0.9rem;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1200px) {
+            .problems-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .problems-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .problems-heading h2 {
+                font-size: 1.8rem;
+            }
+
+            .problems-heading p {
+                font-size: 1rem;
+            }
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            background-color: var(--white);
+            padding: 5rem 2rem;
+        }
+
+        .benefits-section .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .benefits-heading {
+            text-align: left;
+            margin-bottom: 4rem;
+        }
+
+        .benefits-heading h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--orange);
+        }       line-height: 1.3;
+        }
+
+        .benefits-heading h2 .highlight {
+            color: var(--turquoise);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-block {
+            background-color: #f9f9f9;
+            padding: 2.5rem;
+            border-radius: 0.5rem;
+            text-align: left;
+            transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+            border: 2px solid var(--yellow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .benefit-block:nth-child(1) {
+            border-color: var(--neon-green);
+        }
+
+        .benefit-block:nth-child(2) {
+            border-color: var(--neon-green);
+        }
+
+        .benefit-block:nth-child(3) {
+            border-color: var(--neon-green);
+        }
+
+        .benefit-block:nth-child(4) {
+            border-color: var(--neon-green);
+        }
+
+        .benefit-block:hover {
+            background-color: var(--neon-green);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(148, 206, 21, 0.25);
+        }
+
+        .benefit-icon {
+            width: 24px;
+            height: 24px;
+            margin: 0 0.75rem 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .benefit-block .benefit-icon {
+            color: var(--neon-green);
+        }
+
+        .benefit-block:hover .benefit-icon {
+            color: var(--white);
+        }
+
+        .benefit-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--neon-green);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .benefit-block:hover .benefit-title {
+            color: var(--white);
+        }
+
+        .benefit-subtitle {
+            font-size: 0.95rem;
+            color: #333333;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .benefit-block:hover .benefit-subtitle {
+            color: var(--white);
+        }
+
+        .benefit-bullets {
+            list-style: disc;
+            margin-left: 1.5rem;
+            color: #333333;
+        }
+
+        .benefit-bullets li {
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+            font-size: 0.9rem;
+            color: #333333;
+        }
+
+        .benefit-block:hover .benefit-bullets li {
+            color: var(--white);
+        }
+
+        @media (max-width: 1024px) {
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes iconBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .benefits-heading h2 {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .benefit-block {
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .benefit-block:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .benefit-block:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .benefit-block:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .benefit-block:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .benefit-icon {
+            animation: iconBounce 3s ease-in-out infinite;
+        }
+
+        .benefit-block:nth-child(1) .benefit-icon {
+            animation-delay: 0s;
+        }
+
+        .benefit-block:nth-child(2) .benefit-icon {
+            animation-delay: 0.3s;
+        }
+
+        .benefit-block:nth-child(3) .benefit-icon {
+            animation-delay: 0.6s;
+        }
+
+        .benefit-block:nth-child(4) .benefit-icon {
+            animation-delay: 0.9s;
+        }
+
+        .benefit-title {
+            transition: all 0.3s ease;
+            margin: 1rem 0 0.5rem 0;
+        }
+
+        .benefit-block:nth-child(1) .benefit-title {
+            color: var(--neon-green);
+        }
+
+        .benefit-block:nth-child(1) {
+            box-shadow: 0 4px 12px rgba(232, 64, 5, 0.15);
+        }
+
+        .benefit-block:nth-child(2) .benefit-title {
+            color: var(--neon-green);
+        }
+
+        .benefit-block:nth-child(2) {
+            box-shadow: 0 4px 12px rgba(0, 175, 141, 0.15);
+        }
+
+        .benefit-block:nth-child(3) .benefit-title {
+            color: var(--neon-green);
+        }
+
+        .benefit-block:nth-child(3) {
+            box-shadow: 0 4px 12px rgba(239, 167, 38, 0.15);
+        }
+
+        .benefit-block:nth-child(4) .benefit-title {
+            color: var(--neon-green);
+        }
+
+        .benefit-block:nth-child(4) {
+            box-shadow: 0 4px 12px rgba(148, 206, 21, 0.15);
+        }
+
+        .benefit-block:hover {
+            background-color: var(--neon-green);
+        }
+
+        .benefit-block:nth-child(1):hover .benefit-title {
+            color: var(--white);
+        }
+
+        .benefit-block:nth-child(2):hover .benefit-title {
+            color: var(--white);
+        }
+
+        .benefit-block:nth-child(3):hover .benefit-title {
+            color: var(--white);
+        }
+
+        .benefit-block:nth-child(4):hover .benefit-title {
+            color: var(--white);
+        }
+
+        .benefit-block:nth-child(1):hover {
+            box-shadow: 0 12px 32px rgba(232, 64, 5, 0.25);
+        }
+
+        .benefit-block:nth-child(2):hover {
+            box-shadow: 0 12px 32px rgba(0, 175, 141, 0.25);
+        }
+
+        .benefit-block:nth-child(3):hover {
+            box-shadow: 0 12px 32px rgba(239, 167, 38, 0.25);
+        }
+
+        .benefit-block:nth-child(4):hover {
+            box-shadow: 0 12px 32px rgba(148, 206, 21, 0.25);
+        }
+
+        @media (max-width: 768px) {
+            .benefits-heading h2 {
+                font-size: 1.8rem;
+            }
+
+            .benefit-block {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Call to Action Section */
+        .cta-section {
+            background: var(--white);
+            padding: 5rem 2rem;
+        }
+
+        .cta-section .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .cta-heading {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .cta-heading h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        .cta-subheading {
+            font-size: 1.1rem;
+            color: var(--gray);
+            text-align: center;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .cta-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--dark-blue);
+        }
+
+        .cta-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-image {
+            width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-result {
+            background: linear-gradient(135deg, rgba(232, 64, 5, 0.1) 0%, rgba(0, 200, 200, 0.1) 100%);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid var(--orange);
+            margin: 2rem 0;
+        }
+
+        .cta-result strong {
+            color: var(--orange);
+            font-size: 1.2rem;
+        }
+
+        .cta-final {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .cta-final h3 {
+            font-size: 1.5rem;
+            color: var(--dark-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-final p {
+            font-size: 1rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background: var(--orange);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #d63600;
+            transform: translateY(-2px);
+        }
+
+        .cta-collage {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .cta-collage-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            aspect-ratio: 1;
+        }
+
+        .cta-collage-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .cta-collage-item-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: var(--white);
+            padding: 1rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* Contact Form Section */
+        .contact-form-section {
+            background: linear-gradient(135deg, rgba(0, 175, 141, 0.05) 0%, rgba(232, 64, 5, 0.05) 100%);
+            padding: 5rem 2rem;
+        }
+
+        .contact-form-section .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .form-heading {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .form-heading h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+        }
+
+        .form-heading p {
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-wrapper {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--dark-blue);
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.875rem;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 0.4rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--dark-blue);
+            background-color: #fafafa;
+            transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--turquoise);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(0, 175, 141, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 140px;
+            grid-column: 1 / -1;
+        }
+
+        .form-submit {
+            background: var(--orange);
+            color: var(--white);
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+            width: fit-content;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .form-submit:hover {
+            background: #d63600;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(232, 64, 5, 0.4);
+        }
+
+        .form-submit:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .cta-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-collage {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-heading h2 {
+                font-size: 1.8rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .form-wrapper {
+                padding: 2rem;
+            }
+
+            .form-heading h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Differentiation Section */
+        .differentiation-section {
+            background: #1a1a2e;
+            padding: 5rem 2rem;
+        }
+
+        .problems-section {
+            background: #e84005;
+            padding: 5rem 2rem;
+        }
+
+        .differentiation-section .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .differentiation-heading {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .differentiation-heading h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.3;
+        }
+
+        .differentiation-heading h2 .highlight {
+            color: var(--orange);
+        }
+
+        .comparison-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .comparison-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: stretch;
+        }
+
+        .comparison-column .comparison-item {
+            flex: 1;
+        }
+
+        .comparison-column h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .comparison-column.tag h3 {
+            color: var(--neon-green);
+        }
+
+        .comparison-item {
+            padding: 2.5rem;
+            border-radius: 12px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            border: 2px solid rgba(148, 206, 21, 0);
+            transition: all 0.3s ease;
+            display: block;
+            text-align: left;
+            min-height: 150px;
+        }
+
+        .comparison-column.tag .comparison-item {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--white);
+        }
+
+        .comparison-column.tag .comparison-item:hover {
+            border-color: var(--neon-green);
+            transform: translateY(-8px);
+            box-shadow: 0 8px 32px rgba(148, 206, 21, 0.15);
+        }
+
+        .comparison-column.traditional .comparison-item {
+            background: transparent;
+            border: 1px solid #999999;
+            color: #ccc;
+        }
+
+        @media (max-width: 1024px) {
+            .comparison-table {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .differentiation-heading h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Proof Elements Section */  .content-section {
+            padding: 4rem 0;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            margin-bottom: 2rem;
+        }
+
+        .contact-item h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item p {
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .contact-item a {
+            color: var(--turquoise);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: var(--orange);
+        }
+
+        /* FORM SECTION */
+        .contact-form h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark-blue);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--blue-gray);
+            border-radius: 0.4rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--dark-blue);
+            background-color: #fafafa;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--turquoise);
+            background-color: var(--white);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-submit {
+            padding: 1rem 2.5rem;
+            background-color: var(--orange);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(232, 64, 5, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-section a {
+            display: block;
+            margin-bottom: 0.75rem;
+            color: var(--blue-gray);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--turquoise);
+        }
+
+        .footer-logo {
+            height: 3rem;
+            width: auto;
+            margin-bottom: 1rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom-links a {
+            color: var(--blue-gray);
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: color 0.3s;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--turquoise);
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ===== RESPONSIVE OPTIMIZATION (PANTALLAS GRANDES) ===== */
+        /* IMPORTANTE: 1440x900 es INTOCABLE. Estos cambios solo aplican a pantallas > 1440px */
+
+        @media (min-width: 1600px) {
+            .proof-elements { padding: 8rem 0; }
+            .problems { padding: 8rem 0; }
+            .video-section { padding: 8rem 0; }
+            .meets-guide { padding: 8rem 0; }
+            .tech-stack { padding: 8rem 0; }
+            .insights { padding: 8rem 0; }
+            .hero-image { max-width: 110%; }
+            .hero-pattern { max-width: 110%; }
+            .problems h2, .video-section h2, .meets-guide h2, .insights h2 { font-size: 3.2rem; }
+            .tech-stack h2 { font-size: 2.8rem; }
+        }
+
+        @media (min-width: 1920px) {
+            .proof-elements { padding: 10rem 0; }
+            .problems { padding: 10rem 0; }
+            .video-section { padding: 10rem 0; }
+            .meets-guide { padding: 10rem 0; }
+            .tech-stack { padding: 10rem 0; }
+            .insights { padding: 10rem 0; }
+            .problems h2, .video-section h2, .meets-guide h2, .insights h2 { font-size: 3.5rem; }
+        }
+    </style>
+    <!-- Mobile styles - loaded after inline styles to ensure proper override -->
+    <link rel="stylesheet" href="navbar-mobile-styles.css?v=2">
+</head>
+<body>
+    <!-- Navigation will be loaded dynamically by navbar.js -->
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Your AI and Automation Isn't Failing. Your Approach Is.</h1>
+                    <p>Despite massive investment in AI and automation tools, 70-85% of projects fail to deliver results. The problem isn't the technology—it's the systems-first approach. TAG's Workflow Automation is built on architecting automation for specific value streams, not company-wide adoption.</p>
+                    <button class="hero-btn hero-btn-orange">Start your workflow automation journey</button>
+                </div>
+                <div>
+                    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663397493018/behwqDBXQJFSAV5v6UzR8C/Gemini_Generated_Image_c20h2kc20h2kc20h_24ba75d0.png" alt="Workflow Automation" class="hero-image" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPIN BLOCKS SECTION -->
+    <section class="challenge-blocks">
+        <div class="container">
+            <div class="challenge-heading">
+                <h2>SPIN BLOCKS</h2>
+            </div>
+            <div class="challenge-grid">
+                <div class="challenge-block">
+                    <div class="challenge-icon"><svg viewBox="0 0 24 24" class="icon-svg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/><circle cx="19" cy="9" r="1" fill="currentColor"/></svg></div>
+                    <div class="challenge-title">AI Pilot Failure</div>
+                    <div class="challenge-stat">-95%</div>
+                    <p class="challenge-copy">of AI adoption efforts fail to deliver measurable ROI.</p>
+                </div>
+                <div class="challenge-block">
+                    <div class="challenge-icon"><svg viewBox="0 0 24 24" class="icon-svg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10m0 4v6"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M5 12h14"/><path d="M8 9l4-4 4 4"/><path d="M8 15l4 4 4-4"/></svg></div>
+                    <div class="challenge-title">AI Initiative Abandonment</div>
+                    <div class="challenge-stat">+42%</div>
+                    <p class="challenge-copy">of companies abandoned most AI initiatives in 2025</p>
+                </div>
+                <div class="challenge-block">
+                    <div class="challenge-icon"><svg viewBox="0 0 24 24" class="icon-svg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="21 7 21 3 17 3"/><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div>
+                    <div class="challenge-title">Adoption vs. Success Gap</div>
+                    <div class="challenge-stat">+70-85%</div>
+                    <p class="challenge-copy">of AI projects fail despite 78% company adoption rates.</p>
+                </div>
+                <div class="challenge-block">
+                    <div class="challenge-icon"><svg viewBox="0 0 24 24" class="icon-svg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="6" y1="16" x2="18" y2="16"/></svg></div>
+                    <div class="challenge-title">SMB Confidence Gap</div>
+                    <div class="challenge-stat">+53%</div>
+                    <p class="challenge-copy">of SMB owners expect positive AI impact, but lack confidence in approach.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEMS SECTION -->
+    <section class="problems-section">
+        <div class="container">
+            <div class="problems-heading">
+                <h2>Three Critical Systems Architecture Gaps Preventing Automation and AI Success</h2>
+            </div>
+            <div class="problems-grid">
+                <div class="problem-block">
+                    <div class="problem-icon"><svg viewBox="0 0 24 24" class="icon-svg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></div>
+                    <div class="problem-title">Architecture Gaps</div>
+                    <div class="problem-subtitle"></div>
+                    <p class="problem-description">Most organizations choose automation tools first, then try to fit them to problems. They implement AI broadly without mapping how information actually flows through their critical systems. Result: automation that amplifies existing friction instead of redesigning it.</p>
+                </div>
+                <div class="problem-block">
+                    <div class="problem-icon"><svg viewBox="0 0 24 24" class="icon-svg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="18" x2="16" y2="18"/><line x1="6" y1="8" x2="6" y2="16"/><line x1="18" y1="8" x2="18" y2="16"/></svg></div>
+                    <div class="problem-title">Fragmented Value Streams</div>
+                    <div class="problem-subtitle"></div>
+                    <p class="problem-description">When automation happens in silos, you get disconnected workflows. Marketing automates lead capture. Sales automates pipeline. Operations automates fulfillment. But they don't talk to each other. Information gets stuck at handoffs. Automation becomes a collection of isolated tools, not an integrated system.</p>
+                </div>
+                <div class="problem-block">
+                    <div class="problem-icon"><svg viewBox="0 0 24 24" class="icon-svg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="2" y1="17" x2="22" y2="17"/><line x1="6" y1="21" x2="18" y2="21"/><path d="M12 8v6"/><path d="M9 11h6"/></svg></div>
+                    <div class="problem-title">Technology-First Thinking</div>
+                    <div class="problem-subtitle"></div>
+                    <p class="problem-description">The backwards approach: buy the tool, then figure out what to do with it. The right approach: understand your systems, identify where information flow breaks down, then architect the automation that fixes it. Most companies do the first. That's why 95% of AI pilots fail.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 60px; padding: 40px; background: #f5f5f5; border-radius: 12px;">
+                <p style="font-size: 18px; line-height: 1.6; color: #333; margin-bottom: 30px;">These gaps aren't technology problems. They're systems design problems. And TAG knows how to architect the solution.</p>
+                <a href="#" style="display: inline-block; background-color: var(--yellow); color: white; padding: 14px 32px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 16px; transition: all 0.3s ease;">Start Learning</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS SECTION -->
+    <section class="benefits-section">
+        <div class="container">
+            <div class="benefits-heading">
+                <h2>With TAG Workflow Automation, You Can...</h2>
+            </div>
+            <div class="benefits-grid">
+                <!-- 2x2 Grid Layout -->
+                <!-- Benefit 1 -->
+                <div class="benefit-block">
+                    <div class="benefit-icon"><svg viewBox="0 0 24 24" class="icon-svg"><path d="M9 17H7a4 4 0 0 1 0-8h2M15 7h2a4 4 0 0 1 0 8h-2M9 12h6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>
+                    <h3 class="benefit-title">Architect Integrated Information Flow</h3>
+                    <p class="benefit-subtitle">Systems that talk to each other, not silos that fight.</p>
+                    <ul class="benefit-bullets">
+                        <li>Information flows seamlessly across your critical value streams</li>
+                        <li>Handoffs become clear, visible, and automated</li>
+                        <li>Systems architecture replaces tool collection</li>
+                    </ul>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="benefit-block">
+                    <div class="benefit-icon"><svg viewBox="0 0 24 24" class="icon-svg"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 8c1.1 0 2-1.3 2-3s-.9-3-2-3-2 1.3-2 3 .9 3 2 3zm4 12c0-2.8-2.2-5-5-5s-5 2.2-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+                    <h3 class="benefit-title">Empower Your People to Take Initiative</h3>
+                    <p class="benefit-subtitle">Freed from manual work, they focus on what matters.</p>
+                    <ul class="benefit-bullets">
+                        <li>Automation handles routine tasks, freeing people for strategic work</li>
+                        <li>Teams see the system clearly and can optimize it</li>
+                        <li>Initiative emerges naturally when friction is removed</li>
+                    </ul>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="benefit-block">
+                    <div class="benefit-icon"><svg viewBox="0 0 24 24" class="icon-svg"><polyline points="3 18 9 12 15 18 21 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="18 6 21 6 21 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                    <h3 class="benefit-title">Engineer Predictable Performance</h3>
+                    <p class="benefit-subtitle">Consistent outcomes, measurable results, sustainable growth.</p>
+                    <ul class="benefit-bullets">
+                        <li>Automation becomes a system, not a collection of tools</li>
+                        <li>Performance is engineered, not dependent on heroics</li>
+                        <li>Clear visibility into what automation delivers and why</li>
+                    </ul>
+                </div>
+
+                <!-- Benefit 4 -->
+                <div class="benefit-block">
+                    <div class="benefit-icon"><svg viewBox="0 0 24 24" class="icon-svg"><rect x="3" y="13" width="3" height="8" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="10.5" y="8" width="3" height="13" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="18" y="3" width="3" height="18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+                    <h3 class="benefit-title">Scale Without Proportional Effort</h3>
+                    <p class="benefit-subtitle">Add processes, teams, and volume without rebuilding systems.</p>
+                    <ul class="benefit-bullets">
+                        <li>Systems architecture scales; tool implementations don't</li>
+                        <li>New processes integrate into existing workflows</li>
+                        <li>Growth becomes sustainable, not chaotic</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFFERENTIATION SECTION -->
+    <section class="differentiation-section" style="background: var(--dark-blue); padding: 5rem 2rem;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto;">
+            <div class="differentiation-heading" style="text-align: center; margin-bottom: 2rem;">
+                <h2 style="font-size: 2.5rem; font-weight: 700; color: white; line-height: 1.3; margin: 0;">What makes TAG Workflow Automation <span class="highlight" style="color: var(--neon-green);">Different?</span></h2>
+            </div>
+            <div class="comparison-table">
+                <!-- TAG COLUMN -->
+                <div class="comparison-column tag">
+                    <h3>TAG Workflow Automation</h3>
+                    <div class="comparison-item">
+                        <strong>Systems Design for Personal Responsibility</strong> — Not motivation programs. Not culture initiatives. Systems where Personal Responsibility is non-negotiable and built into every role.
+                    </div>
+                    <div class="comparison-item">
+                        <strong>Support Late Followers with Career Conversations</strong> — Clear expectations on Personal Responsibility, Initiative, and Performance. They can engage—with the right system.
+                    </div>
+                    <div class="comparison-item">
+                        <strong>Identify and Remove Laggards</strong> — Not as punishment, but as protection. For your organization, your culture, and your people who are trying to succeed.
+                    </div>
+                    <div class="comparison-item">
+                        <strong>Focus on System Design, Not Individual Blame</strong> — When performance lags, we redesign the system. We don't blame people. People feel supported, not attacked.
+                    </div>
+                    <div class="comparison-item">
+                        <strong>Fractional Engagement Model</strong> — Enterprise-grade talent systems at predictable monthly cost. Not project-based surprises.
+                    </div>
+                </div>
+                <!-- TRADITIONAL COLUMN -->
+                <div class="comparison-column traditional">
+                    <h3>Traditional Talent Development</h3>
+                    <div class="comparison-item">
+                        <strong>Culture Change Initiatives</strong> — Motivation programs that disconnect from systems. Hope that culture will shift. It won't.
+                    </div>
+                    <div class="comparison-item">
+                        <strong>One-Size-Fits-All Training</strong> — Generic leadership development. Disconnected from your organization's reality. 70% fails.
+                    </div>
+                    <div class="comparison-item">
+                        <strong>Accountability After the Fact</strong> — Blame individuals when systems fail. Too late. Damage already done.
+                    </div>
+                    <div class="comparison-item">
+                        <strong>Focus on Individual Performance</strong> — When engagement lags, blame people. They feel attacked, not supported. Best people leave.
+                    </div>
+                    <div class="comparison-item">
+                        <strong>Project-Based Consulting</strong> — Fixed quotes that balloon. Surprise costs. Unclear outcomes.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION SECTION -->
+    <section class="cta-section" style="background-color: #f9f9f9; padding: 80px 0;">
+        <div class="container">
+            <div class="cta-heading" style="text-align: center; margin-bottom: 60px;">
+                <h2 style="font-size: 36px; margin-bottom: 20px;">Stop Blaming. Start Architecting Career Success.</h2>
+                <p style="font-size: 18px; color: #666; margin-bottom: 40px;">One question: Are any one of these cognitive biases impacting your ability to build a high-performing team?</p>
+            </div>
+
+            <!-- COGNITIVE BIASES GRID - MODERN DESIGN -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 60px;">
+                <!-- BIAS 1 -->
+                <div style="background: linear-gradient(135deg, #fff9f0 0%, #ffffff 100%); padding: 32px; border-radius: 16px; border-top: 3px solid var(--orange); box-shadow: 0 4px 20px rgba(239, 167, 38, 0.08); transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.boxShadow='0 8px 32px rgba(239, 167, 38, 0.15)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow='0 4px 20px rgba(239, 167, 38, 0.08)'; this.style.transform='translateY(0)'">
+                    <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--orange), #ff9500); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 18px; margin-right: 12px;">1</div>
+                        <h3 style="color: var(--orange); font-size: 15px; margin: 0; font-weight: 700; letter-spacing: 0.5px;">ATTRIBUTION ERROR</h3>
+                    </div>
+                    <p style="color: #333; margin-bottom: 12px; line-height: 1.6; font-size: 14px;">You attribute performance problems to people's lack of effort or ability, ignoring systemic factors.</p>
+                    <p style="color: var(--orange); font-style: italic; font-size: 13px; margin: 0; font-weight: 500;">Are you blaming people for problems the system created?</p>
+                </div>
+
+                <!-- BIAS 2 -->
+                <div style="background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%); padding: 32px; border-radius: 16px; border-top: 3px solid #00af8d; box-shadow: 0 4px 20px rgba(0, 175, 141, 0.08); transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.boxShadow='0 8px 32px rgba(0, 175, 141, 0.15)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow='0 4px 20px rgba(0, 175, 141, 0.08)'; this.style.transform='translateY(0)'">
+                    <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #00af8d, #00d4a8); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 18px; margin-right: 12px;">2</div>
+                        <h3 style="color: #00af8d; font-size: 15px; margin: 0; font-weight: 700; letter-spacing: 0.5px;">JUST-WORLD HYPOTHESIS</h3>
+                    </div>
+                    <p style="color: #333; margin-bottom: 12px; line-height: 1.6; font-size: 14px;">You believe good people succeed and bad people fail, overlooking how systems shape outcomes.</p>
+                    <p style="color: #00af8d; font-style: italic; font-size: 13px; margin: 0; font-weight: 500;">Could your systems be shaping their results?</p>
+                </div>
+
+                <!-- BIAS 3 -->
+                <div style="background: linear-gradient(135deg, #fff5f0 0%, #ffffff 100%); padding: 32px; border-radius: 16px; border-top: 3px solid #ff6b6b; box-shadow: 0 4px 20px rgba(255, 107, 107, 0.08); transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.boxShadow='0 8px 32px rgba(255, 107, 107, 0.15)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow='0 4px 20px rgba(255, 107, 107, 0.08)'; this.style.transform='translateY(0)'">
+                    <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #ff6b6b, #ff8787); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 18px; margin-right: 12px;">3</div>
+                        <h3 style="color: #ff6b6b; font-size: 15px; margin: 0; font-weight: 700; letter-spacing: 0.5px;">CONFIRMATION BIAS</h3>
+                    </div>
+                    <p style="color: #333; margin-bottom: 12px; line-height: 1.6; font-size: 14px;">You interpret information to confirm your existing beliefs about talent.</p>
+                    <p style="color: #ff6b6b; font-style: italic; font-size: 13px; margin: 0; font-weight: 500;">Are you seeing what's actually happening?</p>
+                </div>
+
+                <!-- BIAS 4 -->
+                <div style="background: linear-gradient(135deg, #f5f0ff 0%, #ffffff 100%); padding: 32px; border-radius: 16px; border-top: 3px solid #7c3aed; box-shadow: 0 4px 20px rgba(124, 58, 237, 0.08); transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.boxShadow='0 8px 32px rgba(124, 58, 237, 0.15)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow='0 4px 20px rgba(124, 58, 237, 0.08)'; this.style.transform='translateY(0)'">
+                    <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #7c3aed, #a78bfa); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 18px; margin-right: 12px;">4</div>
+                        <h3 style="color: #7c3aed; font-size: 15px; margin: 0; font-weight: 700; letter-spacing: 0.5px;">AVAILABILITY HEURISTIC</h3>
+                    </div>
+                    <p style="color: #333; margin-bottom: 12px; line-height: 1.6; font-size: 14px;">You judge talent problems based on what's most memorable.</p>
+                    <p style="color: #7c3aed; font-style: italic; font-size: 13px; margin: 0; font-weight: 500;">Are you seeing the full picture?</p>
+                </div>
+
+                <!-- BIAS 5 -->
+                <div style="background: linear-gradient(135deg, #fffaf0 0%, #ffffff 100%); padding: 32px; border-radius: 16px; border-top: 3px solid #f59e0b; box-shadow: 0 4px 20px rgba(245, 158, 11, 0.08); transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.boxShadow='0 8px 32px rgba(245, 158, 11, 0.15)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow='0 4px 20px rgba(245, 158, 11, 0.08)'; this.style.transform='translateY(0)'">
+                    <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #f59e0b, #fbbf24); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 18px; margin-right: 12px;">5</div>
+                        <h3 style="color: #f59e0b; font-size: 15px; margin: 0; font-weight: 700; letter-spacing: 0.5px;">SUNK COST FALLACY</h3>
+                    </div>
+                    <p style="color: #333; margin-bottom: 12px; line-height: 1.6; font-size: 14px;">You continue investing in approaches because you've already invested, even when they're not working.</p>
+                    <p style="color: #f59e0b; font-style: italic; font-size: 13px; margin: 0; font-weight: 500;">Should past investments dictate your future?</p>
+                </div>
+            </div>
+
+            <!-- REFLECTION QUESTION -->
+            <div style="background: white; padding: 40px; border-radius: 12px; border: 2px solid var(--orange); margin-bottom: 60px; text-align: center;">
+                <p style="font-size: 18px; color: #333; line-height: 1.8; margin: 0;">
+                    Are you allowing any one of these cognitive biases—or the many more—to prevent you from taking the talent capability action you know is required?
+                </p>
+            </div>
+
+            <!-- EVIDENCE SECTION -->
+            <div style="background: white; padding: 40px; border-radius: 12px; margin-bottom: 60px;">
+                <h3 style="font-size: 24px; margin-bottom: 20px; color: #333;">Here's what we've seen:</h3>
+                <p style="font-size: 16px; line-height: 1.8; color: #333; margin-bottom: 20px;">
+                    We trained over <strong>4,000 employees and executives</strong> on performance architecture. When the conversation shifts from blaming people to redesigning systems, receptivity jumped to <strong>95%</strong>. Why? Because people felt supported, not attacked. Initiative emerged naturally. Performance became engineered.
+                </p>
+                <p style="font-size: 16px; line-height: 1.8; color: #333;">
+                    Don't believe us. Look at the evidence. Organizations that shifted from blaming people to architecting systems transformed their results. <strong>Same people. Same effort. Completely different outcomes.</strong>
+                </p>
+            </div>
+
+            <!-- FINAL CTA -->
+            <div style="text-align: center;">
+                <button class="cta-button" style="background-color: var(--yellow); color: white; padding: 16px 40px; border: none; border-radius: 50px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">Thrive with a new talent strategy</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM SECTION -->
+    <section class="contact-form-section">
+        <div class="container">
+            <div class="form-heading">
+                <h2>Start Your Discovery</h2>
+                <p>Tell us about your organization and let's explore how TAG's Systems Architecture can transform your information flow.</p>
+            </div>
+            <div class="form-wrapper">
+                <form class="contact-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Company Name</label>
+                            <input type="text" id="company" name="company" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group full">
+                            <label for="message">Tell us about your challenge</label>
+                            <textarea id="message" name="message" placeholder="Describe the information flow challenges you're facing..." required></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="form-submit">Send Discovery Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+            <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <a href="index.html">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663397493018/RtUPfWsgEAaldZbl.png" alt="TAG" class="footer-logo">
+                </a>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <a href="systems-architecture.html">Systems Architecture</a>
+                <a href="talent-capability.html">Talent Capability</a>
+                <a href="workflow-automation.html">Workflow Automation</a>
+                <a href="fractional-services.html">Fractional Services</a>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <a href="our-work.html">Our Work</a>
+                <a href="our-thinking.html">Our Thinking</a>
+                <a href="tag-in-action.html">TAG in action</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 TAG. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Load correct navbar based on viewport
+        if (window.innerWidth <= 768) {
+            const script = document.createElement('script');
+            script.src = 'navbar-mobile.js?v=4';
+            document.body.appendChild(script);
+        } else {
+            const script = document.createElement('script');
+            script.src = 'navbar-desktop.js?v=4';
+            document.body.appendChild(script);
+        }
+    </script>
+    <script src="dropdown-handler.js"></script>
+    
+    <script>
+        // Counter animation for challenge stats
+        function animateCounter(element, targetValue, duration = 2000) {
+            let numericValue;
+            let suffix = '';
+            let prefix = '';
+            
+            if (targetValue.includes('$')) {
+                numericValue = parseFloat(targetValue.replace('$', '').replace('T', ''));
+                prefix = '$';
+                suffix = targetValue.includes('T') ? 'T' : '';
+            } else if (targetValue.includes('%')) {
+                numericValue = parseInt(targetValue.replace('%', ''));
+                suffix = '%';
+            } else if (targetValue.includes('+')) {
+                numericValue = parseInt(targetValue.replace('+', ''));
+                prefix = '+';
+                suffix = '%';
+            } else {
+                numericValue = parseInt(targetValue);
+            }
+            
+            const startValue = 0;
+            const startTime = performance.now();
+            
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                const currentValue = Math.floor(startValue + (numericValue - startValue) * easeOut);
+                
+                let displayValue = prefix + currentValue + suffix;
+                element.textContent = displayValue;
+                element.classList.add('counting');
+                
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    element.textContent = targetValue;
+                }
+            }
+            
+            requestAnimationFrame(update);
+        }
+        
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.dataset.animated) {
+                    const stats = entry.target.querySelectorAll('.challenge-stat');
+                    stats.forEach(stat => {
+                        const originalValue = stat.textContent;
+                        animateCounter(stat, originalValue);
+                    });
+                    entry.target.dataset.animated = 'true';
+                }
+            });
+        }, observerOptions);
+        
+        const challengeGrid = document.querySelector('.challenge-grid');
+        if (challengeGrid) {
+            observer.observe(challengeGrid);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The One-Person Team Capability System: Value Creation by Design - TAG</title>
+    <meta name="description" content="Explore how systems-first thinking transforms organizational performance and creates sustainable competitive advantage.">
+    
+    <!-- Preload critical fonts -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" as="style">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://d2xsxph8kpxj0f.cloudfront.net/310519663397493018/behwqDBXQJFSAV5v6UzR8C/favicon-tag_4723be1e.png">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --turquoise: #00af8d;
+            --neon-green: #94ce15;
+            --orange: #e84005;
+            --yellow: #efa726;
+            --dark-blue: #181921;
+            --blue-gray: #99aaa6;
+            --white: #ffffff;
+            --text-dark: #859390;
+            --font-family: 'Antipasto', 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--dark-blue);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--dark-blue);
+            padding: 1rem 0;
+            position: relative;
+            z-index: 50;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .top-bar-logo {
+            height: 1.5rem;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+            display: block;
+            line-height: 1;
+        }
+
+        .top-bar-logo:hover {
+            opacity: 1;
+        }
+
+        /* Navbar Container - Sticky */
+        #navbar-container {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        /* Navigation */
+        nav {
+            position: relative;
+            background-color: var(--white);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            padding-left: 10%;
+        }
+
+        .nav-logo {
+            height: 3rem;
+        }
+
+        .nav-logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            margin-left: -11%;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            list-style: none;
+            margin-left: auto;
+            margin-right: -2%;
+        }
+
+        .nav-links a {
+            color: var(--dark-blue);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--turquoise);
+        }
+
+        .nav-links .dropdown {
+            position: relative;
+        }
+
+        .nav-links .dropdown-btn {
+            background: none;
+            border: none;
+            color: var(--dark-blue);
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: color 0.3s;
+            padding: 0;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+
+        .nav-links .dropdown-btn:hover {
+            color: var(--turquoise);
+        }
+
+        .dropdown-icon {
+            width: 1rem;
+            height: 1rem;
+            display: inline-block;
+            margin-left: 0.3rem;
+            vertical-align: middle;
+        }
+
+        .nav-separator {
+            width: 1px;
+            height: 1.5rem;
+            background-color: var(--blue-gray);
+            opacity: 0.3;
+            list-style: none;
+        }
+
+        .nav-links .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 0.5rem);
+            left: 0;
+            background-color: var(--white);
+            border: 1px solid var(--blue-gray);
+            border-radius: 0.5rem;
+            min-width: 200px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .nav-links .dropdown-menu::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 0;
+            right: 0;
+            height: 10px;
+        }
+
+        .nav-links .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--dark-blue);
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links .dropdown-menu a:hover {
+            background-color: #f0f0f0;
+            color: var(--turquoise);
+        }
+
+        .contact-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            background-color: var(--orange);
+            color: var(--white);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 5, 0.3);
+        }
+
+        /* PAGE CONTENT */
+        .page-content {
+            padding-top: 2rem;
+        }
+
+        /* HEADER NAVIGATION */
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .nav-back {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--yellow);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .nav-back:hover {
+            gap: 1rem;
+        }
+
+        .case-counter {
+            color: var(--blue-gray);
+            font-size: 0.9rem;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            height: 500px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(24, 25, 33, 0.6);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            padding: 3rem;
+            color: var(--white);
+        }
+
+        .case-badge {
+            display: inline-block;
+            background: var(--yellow);
+            color: var(--dark-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            display: grid;
+            grid-template-columns: 0.6fr 2fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        /* PROJECT DETAILS BOX */
+        .project-details {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 2rem;
+            height: fit-content;
+            transition: all 0.3s;
+        }
+
+        .project-details:hover {
+            border-color: var(--turquoise);
+            box-shadow: 0 0 20px rgba(0, 175, 141, 0.2);
+        }
+
+        .project-details h3 {
+            color: var(--yellow);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .detail-item {
+            margin-bottom: 2rem;
+        }
+
+        .detail-label {
+            color: var(--blue-gray);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .detail-value {
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* TECH STACK */
+        .tech-stack {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+            transition: all 0.3s;
+        }
+
+        .tech-stack:hover {
+            border-color: var(--turquoise);
+            box-shadow: 0 0 20px rgba(0, 175, 141, 0.2);
+        }
+
+        .tech-stack h3 {
+            color: var(--orange);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tech-icons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tech-icon {
+            width: 3rem;
+            height: 3rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .tech-icon:hover {
+            background: rgba(0, 175, 141, 0.1);
+            border-color: var(--turquoise);
+        }
+
+        /* CONTENT COLUMN */
+        .content-column {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .content-section {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .section-icon {
+            width: 3rem;
+            height: 3rem;
+            min-width: 3rem;
+            background: rgba(0, 175, 141, 0.1);
+            border: 1px solid rgba(0, 175, 141, 0.3);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-icon svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            fill: var(--turquoise);
+        }
+
+        .section-content h2 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-content p {
+            color: var(--text-dark);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* RESULTS SECTION */
+        .results-section {
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .results-section h2 {
+            color: var(--white);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .results-grid {
+            display: block;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .results-grid:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--turquoise);
+            box-shadow: 0 0 20px rgba(0, 175, 141, 0.2);
+        }
+
+        .result-card {
+            display: none;
+        }
+
+        .result-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--turquoise);
+            box-shadow: 0 0 20px rgba(0, 175, 141, 0.2);
+            transform: translateY(-8px);
+        }
+
+        .result-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 0.5rem;
+        }
+
+        .result-label {
+            color: var(--blue-gray);
+            font-size: 0.95rem;
+        }
+
+        .results-grid p {
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 0 0 1.5rem 0;
+        }
+
+        .results-grid p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* TABLE STYLING */
+        .content-section table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .content-section table thead {
+            background: rgba(255, 255, 255, 0.08);
+            border-bottom: 2px solid var(--yellow);
+        }
+
+        .content-section table th {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .content-section table td {
+            padding: 1rem 1.5rem;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .content-section table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .content-section table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .results-grid a {
+            color: var(--yellow);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .results-grid a:hover {
+            color: var(--white);
+            text-decoration: underline;
+        }
+
+        /* NAVIGATION SECTION */
+        .navigation-section {
+            display: flex;
+            justify-content: flex-end;
+            gap: 2rem;
+            margin-top: 4rem;
+            margin-bottom: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-button {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            width: 100%;
+            max-width: 50%;
+        }
+
+        .nav-button:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--turquoise);
+            box-shadow: 0 0 20px rgba(0, 175, 141, 0.2);
+        }
+
+        .nav-button.prev {
+            justify-content: flex-start;
+        }
+
+        .nav-button.next {
+            justify-content: flex-end;
+        }
+
+        .nav-label {
+            font-size: 0.85rem;
+            color: var(--blue-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-top: 0.5rem;
+        }
+
+        .nav-arrow {
+            font-size: 1.5rem;
+            color: var(--neon-green);
+            transition: all 0.3s;
+        }
+
+        .nav-button.prev:hover .nav-arrow {
+            transform: translateX(-5px);
+        }
+
+        .nav-button.next:hover .nav-arrow {
+            transform: translateX(5px);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .results-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-meta {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .navigation-section {
+                grid-template-columns: 1fr;
+            }
+
+            .header-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                height: 300px;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero-content {
+                padding: 1.5rem;
+            }
+        }
+
+        /* FOOTER STYLES */
+        footer {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-section a {
+            display: block;
+            margin-bottom: 0.75rem;
+            color: var(--blue-gray);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--turquoise);
+        }
+
+        .footer-logo {
+            height: 3rem;
+            width: auto;
+            margin-bottom: 1rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom-links a {
+            color: var(--blue-gray);
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: color 0.3s;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--turquoise);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: var(--blue-gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--blue-gray);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--blue-gray);
+        }
+
+        .footer-logo {
+            height: 3rem;
+            width: auto;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        /* ===== RESPONSIVE OPTIMIZATION (PANTALLAS GRANDES) ===== */
+        /* IMPORTANTE: 1440x900 es INTOCABLE. Estos cambios solo aplican a pantallas > 1440px */
+
+        @media (min-width: 1600px) {
+            .proof-elements { padding: 8rem 0; }
+            .problems { padding: 8rem 0; }
+            .video-section { padding: 8rem 0; }
+            .meets-guide { padding: 8rem 0; }
+            .tech-stack { padding: 8rem 0; }
+            .insights { padding: 8rem 0; }
+            .hero-image { max-width: 110%; }
+            .hero-pattern { max-width: 110%; }
+            .problems h2, .video-section h2, .meets-guide h2, .insights h2 { font-size: 3.2rem; }
+            .tech-stack h2 { font-size: 2.8rem; }
+        }
+
+        @media (min-width: 1920px) {
+            .proof-elements { padding: 10rem 0; }
+            .problems { padding: 10rem 0; }
+            .video-section { padding: 10rem 0; }
+            .meets-guide { padding: 10rem 0; }
+            .tech-stack { padding: 10rem 0; }
+            .insights { padding: 10rem 0; }
+            .problems h2, .video-section h2, .meets-guide h2, .insights h2 { font-size: 3.5rem; }
+        }
+    </style>
+    <!-- Mobile styles - loaded after inline styles to ensure proper override -->
+    <link rel="stylesheet" href="navbar-mobile-styles.css?v=2">
+</head>
+<body>
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-content">
+            <a href="https://aimcollab.com/" target="_blank" rel="noopener noreferrer">
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663397493018/behwqDBXQJFSAV5v6UzR8C/logo-aim_f30714c3.webp" alt="AIM" class="top-bar-logo">
+            </a>
+            <a href="https://www.bigaps.com/" target="_blank" rel="noopener noreferrer">
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663397493018/behwqDBXQJFSAV5v6UzR8C/logo-big_89fdd27e.png" alt="BIG" class="top-bar-logo">
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- NAVIGATION DESKTOP ONLY -->
+<nav>
+    <div class="container">
+        <div class="nav-content">
+            <a href="index.html" class="nav-logo-link" id="nav-logo-link">
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663397493018/behwqDBXQJFSAV5v6UzR8C/PrimarylogoTAGforclearbackground_e4900ec5.png" alt="TAG" class="nav-logo">
+            </a>
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <button class="dropdown-btn">Services <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                    <div class="dropdown-menu">
+                        <a href="systems-architecture.html" id="nav-systems-arch">Systems Architecture</a>
+                        <a href="talent-capability.html" id="nav-talent-cap">Talent Capability</a>
+                        <a href="workflow-automation.html" id="nav-workflow-auto">Workflow Automation</a>
+                        <a href="fractional-services.html" id="nav-fractional">Fractional Services</a>
+                    </div>
+                </li>
+                <li><a href="our-work.html" id="nav-our-work">Our Work</a></li>
+                <li class="dropdown">
+                    <button class="dropdown-btn">Insights <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                    <div class="dropdown-menu">
+                        <a href="our-thinking.html" id="nav-our-thinking">Our Thinking</a>
+                        <a href="tag-in-action.html" id="nav-tag-in-action">TAG in Action</a>
+                    </div>
+                </li>
+                <li><a href="about.html" id="nav-about">About</a></li>
+                <li class="nav-separator"></li>
+                <li><a href="contact.html" id="nav-contact-link"><button class="contact-btn" id="nav-contact">Contact</button></a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content">
+        <div class="container">
+            <!-- HEADER NAVIGATION -->
+            <div class="header-nav">
+                <a href="tag-in-action.html" class="nav-back">← All articles</a>
+                <span class="case-counter">ARTICLE 01 / 05</span>
+            </div>
+
+            <!-- HERO SECTION -->
+            <section class="hero">
+                <img src="/webdev-static-assets/article-01-hero.jpg" alt="One-Person Team Capability System" class="hero-image">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <span class="case-badge">ARTICLE 01</span>
+                    <h1>The One-Person Team Capability System: Value Creation by Design</h1>
+                    <div class="hero-meta">
+                        <span class="meta-badge">Talent and Performance Architecture</span>
+                        <span class="meta-badge">⏱ 6 minutes</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MAIN CONTENT -->
+            <div class="main-content">
+                <!-- LEFT COLUMN: PROJECT DETAILS -->
+                <div>
+                    <!-- PROJECT DETAILS BOX -->
+                    <div class="project-details">
+                        <h3>Article Details</h3>
+                        <div class="detail-item">
+                            <span class="detail-label">Author</span>
+                            <span class="detail-value">Paul Poirier</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Estimated Reading Time</span>
+                            <span class="detail-value">6 minutes</span>
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <!-- RIGHT COLUMN: CONTENT -->
+                <div class="content-column">
+                    <div class="content-section">
+                        <div class="section-content">
+                            <p>The future of work will not be defined only by larger teams, more tools, or longer hours. It will be defined by the ability of individuals to operate inside systems that allow them to create and deliver value at a much higher level.</p>
+
+                            <p>This is the philosophy behind the One-Person Team Capability System.</p>
+
+                            <p>The phrase can be misunderstood if it is reduced to productivity. This is not about asking one person to carry the work of five people through effort, intensity, or personal sacrifice. That would create burnout, not performance.</p>
+
+                            <p>The real opportunity is different. A one-person team capability emerges when the system around the individual is designed so well that it removes unnecessary friction, reduces cognitive load, integrates workflows, and uses AI to amplify human judgment. The person is not doing more mundane work. They are being freed from it.</p>
+
+                            <p>That freedom matters because the highest contribution of a capable person is not task completion. It is value creation and value delivery.</p>
+
+                            <h3>The Real Problem Is Fragmented Work</h3>
+
+                            <p>Many people working in administrative, marketing, sales, coordination, and knowledge-work environments are being asked to carry broader responsibility than ever before. They manage communication, data, content, client follow-up, reporting, scheduling, planning, and execution. The visible problem looks like workload. The invisible problem is fragmentation.</p>
+
+                            <p>One person may move between email, spreadsheets, CRM records, dashboards, task boards, messages, meeting notes, and AI tools throughout the day. Each platform may be useful on its own, but disconnected platforms create interpretive burden. The person must remember where information lives, what standard applies, what decision logic matters, and what action should happen next. That is not performance design. That is cognitive load.</p>
+
+                            <p>Research on task switching shows that people lose efficiency when attention repeatedly shifts because the mind must reorient itself each time. In organizational terms, the issue is not simply distraction. It is system design demanding more thinking than it removes.</p>
+
+                            <p>When systems are fragmented, the individual becomes the integration layer. They carry the logic, the memory, the context, and the coordination. Over time, that person becomes a bottleneck, not because they lack capability, but because the system is forcing them to absorb complexity that should have been designed out. The better question is not, "How do we get this person to do more?" The better question is, "What must the system remove so this person can create and deliver more value?"</p>
+
+                            <h3>Productivity Is Too Small a Frame</h3>
+
+                            <p>Productivity often measures volume. How many tasks were completed? How many messages were sent? How many reports were produced? Those measures may matter, but they do not tell the full story.</p>
+
+                            <p>A person can be busy all day and still create very little strategic value. They can complete tasks while the organization remains unclear, reactive, and slow. They can produce activity without improving the system, strengthening the client relationship, advancing the sale, clarifying the message, or increasing decision quality. That is why the one-person team capability must be framed around value, not activity.</p>
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Old Frame</th>
+                                        <th>Better Frame</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Doing more tasks</td>
+                                        <td>Creating and delivering more value</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Managing workload</td>
+                                        <td>Designing better flow</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Adding more tools</td>
+                                        <td>Integrating the system</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Measuring activity</td>
+                                        <td>Measuring contribution</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Automating for speed</td>
+                                        <td>Automating to protect human judgment</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <p>The opportunity is not to make people busier. The opportunity is to help them operate at a higher level. When routine work is systemized and low-value friction is reduced, people can spend more time where their judgment matters: interpreting client needs, improving messaging, strengthening relationships, solving problems, and moving meaningful work forward. That is not productivity. That is performance by design.</p>
+
+                            <h3>Integration Creates Capacity</h3>
+
+                            <p>A one-person team capability does not appear because one person is exceptional. It appears because the system is integrated. Integration means the work is designed so information, decisions, and actions move cleanly. Standards are visible. Workflows are sequenced. Tools are connected. Decisions are guided by frameworks rather than scattered interpretation.</p>
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Integration Layer</th>
+                                        <th>What It Solves</th>
+                                        <th>Performance Effect</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Workflow integration</td>
+                                        <td>Reduces gaps between steps and recurring actions.</td>
+                                        <td>Work moves with less friction.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Data integration</td>
+                                        <td>Reduces duplicate entry and disconnected reporting.</td>
+                                        <td>People decide from clearer information.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Decision integration</td>
+                                        <td>Reduces scattered judgment and inconsistent criteria.</td>
+                                        <td>Choices become more aligned.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <p>When these layers are weak, one person has to compensate. When these layers are strong, the system carries more of the complexity. The individual's role changes. They are no longer trapped in constant coordination. They become a higher-level operator of a designed system. The goal is not to remove the human from the work. The goal is to remove the low-value burden from the human so capability can be directed toward value creation and value delivery.</p>
+
+                            <h3>The Architecture Behind Capability</h3>
+
+                            <p>For one person to operate with team-level capability, the work cannot be held together by memory, personality, or effort. It needs architecture. At TAG, that architecture follows a disciplined sequence.</p>
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Tier</th>
+                                        <th>Function</th>
+                                        <th>Why It Matters</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Governing Principles</td>
+                                        <td>Define what is non-negotiable.</td>
+                                        <td>They protect alignment when conditions change.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Philosophies</td>
+                                        <td>Define how the organization thinks.</td>
+                                        <td>They prevent shallow tool-first execution.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Frameworks</td>
+                                        <td>Guide judgment and decisions.</td>
+                                        <td>They reduce scattered logic.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Standards</td>
+                                        <td>Define what good looks like.</td>
+                                        <td>They make quality visible.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>SOPs</td>
+                                        <td>Translate standards into procedure.</td>
+                                        <td>They reduce ambiguity.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tools</td>
+                                        <td>Enable and accelerate the work.</td>
+                                        <td>They support execution once the system is clear.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <p>This sequence matters because tools placed on top of weak architecture amplify confusion. AI placed on top of weak architecture does the same. If the principles are unclear, the philosophy is vague. If the philosophy is vague, frameworks become arbitrary. If frameworks are arbitrary, standards become subjective. If standards are subjective, SOPs become inconsistent. If SOPs are inconsistent, tools are misused. A one-person team capability requires the opposite. It requires clarity upstream so execution becomes lighter downstream.</p>
+
+                            <h3>Human-Led, AI-Amplified Work</h3>
+
+                            <p>AI changes the opportunity, but it does not change the order.</p>
+
+                            <p>The order remains systems first, talent second, performance third. AI enters after the work is understood. It should not be used to compensate for unclear workflows, weak standards, or scattered decision logic. It should be used to amplify a system that has already been made visible.</p>
+
+                            <p>In a one-person team capability system, AI can support content drafting, data analysis, pattern recognition, workflow automation, meeting preparation, reporting, and decision support. But the human remains responsible for judgment. The human sets direction, interprets context, approves quality, protects relationships, and decides what value must be created.</p>
+
+                            <p>AI should not reduce the person into a machine operator. It should elevate the person into a stronger value creator. When designed properly, AI removes mundane work so the individual can focus on contribution that requires discernment, empathy, synthesis, trust, and strategic judgment.</p>
+
+                            <p>That is the real promise of human-led, AI-amplified performance.</p>
+
+                            <h3>The Opportunity for Individuals</h3>
+
+                            <p>There is significant opportunity for individuals who embrace this approach.</p>
+
+                            <p>The people who learn to operate integrated systems will become more valuable, not less. They will understand how information flows, how decisions are made, how standards are protected, and how AI can support execution without replacing judgment.</p>
+
+                            <p>In administrative roles, this means moving from task support to operational coordination and decision support. In marketing, it means moving from content production to message architecture, audience alignment, and evidence-based communication. In sales, it means moving from activity tracking to relationship intelligence, follow-up discipline, and value delivery.</p>
+
+                            <p>The pattern is the same across functions. The work becomes less about doing what is repetitive and more about strengthening what matters. This does not eliminate the need for teams. It raises the standard for how teams are designed. A strong one-person team capability does not isolate people. It creates clearer operators who can connect into larger systems with less friction and more contribution.</p>
+
+                            <h3>The Leadership Responsibility</h3>
+
+                            <p>Leaders have a responsibility to design the conditions for this capability to emerge.</p>
+
+                            <p>It is not enough to give people more tools and tell them to adapt. It is not enough to introduce AI and assume adoption will happen. It is not enough to ask for more output without removing the friction that consumes capacity.</p>
+
+                            <p>Leaders must inspect the system. They must identify where people are doing mundane work that should be automated, standardized, sequenced, or eliminated. They must clarify decision rights, define standards, connect tools, and make the invisible structure of work visible enough to improve. When leaders do this, individuals are no longer forced to carry complexity alone. The system carries more of the burden. Talent is freed to create value. Performance becomes more deliberate.</p>
+
+                            <h3>Do Not Wait. Take the Following Action.</h3>
+
+                            <p>Choose one role in your organization where a capable person is carrying too much operational friction. Map the work they perform across one week. Separate the work into three categories: mundane tasks, coordination burden, and value-creating contribution.</p>
+
+                            <p>Then ask one question: What must the system remove, integrate, or automate so this person can spend more time creating and delivering value? That question will reveal the real opportunity.</p>
+
+                            <p>The one-person team capability is not about doing more with less. It is about designing better so people can contribute at a higher level. When systems reduce friction, talent rises. When talent is focused on value creation, performance follows. That is the future of work worth building.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABOUT THE AUTHOR SECTION -->
+            <section class="results-section">
+                <h2>About the Author</h2>
+                <div class="results-grid">
+                    <p>Paul Poirier is the co-founder of AIM, BIG, and TAG, the unified systems-first ecosystem delivering fractional services that help leaders improve commercial growth, financial enablement, and human performance through clarity, alignment, and disciplined execution. His work integrates lean manufacturing, systems thinking, talent development, and operational design to help organizations operate with disciplined simplicity.</p>
+                    <p>Before building this ecosystem with his business partners, Paul spent fourteen years with UPS, beginning as a driver and later serving as Canada's Call Center Manager and a Sales Manager in Ontario. After UPS, he became a lean manufacturing specialist, helping organizations across more than ten industries successfully transform how they operated with the support of Industry Canada, IRAP, and ACOA. These experiences shaped his conviction that systems and standards, not people, determine long-term performance and execution reliability.</p>
+                    <p>Paul later developed the Trust Lens Framework to help leaders understand a critical truth about human performance. Even the best-designed systems require people who are willing to adopt them. The Trust Lens provides a simple way to identify individuals who are open to change and aligned with progress, versus those who create friction or undermine execution. This framework anchors his belief that talent performance is a system of both structure and behavior, and that alignment must be visible before performance can scale.</p>
+                    <p>Today, Paul uses this multidisciplinary background to help distributed organizations and SMBs build systems that scale. His approach begins by creating focus, eliminating noise and ambiguity so leaders can execute with discipline and simplicity. By reducing complexity and establishing clear lines of information flow, Paul helps organizations create environments where people perform at their potential because the system enables them to stay focused, aligned, and consistent.</p>
+                    <p>Paul believes unequivocally that systems, not people, determine performance. When leaders fix the system, results improve predictably and the team rises to its potential.</p>
+                </div>
+            </section>
+
+            <!-- REFERENCES SECTION -->
+            <section class="results-section">
+                <h2>References</h2>
+                <div class="results-grid">
+                    <p><strong>1. American Psychological Association,</strong> <a href="https://www.apa.org/topics/research/multitasking" target="_blank">Multitasking: Switching costs</a>.</p>
+                </div>
+            </section>
+
+            <!-- NAVIGATION SECTION -->
+            <div class="navigation-section">
+                <a href="article-tag-in-action-02.html" class="nav-button next">
+                <div style="text-align: right;">
+                    <div class="nav-label">Next →</div>
+                    <div class="nav-title">Understanding Value Stream Flow: The Key to AI Adoption Success</div>
+                </div>
+            </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 9: Footer -->
+            <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <a href="index.html">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663397493018/RtUPfWsgEAaldZbl.png" alt="TAG" class="footer-logo">
+                </a>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <a href="systems-architecture.html">Systems Architecture</a>
+                <a href="talent-capability.html">Talent Capability</a>
+                <a href="workflow-automation.html">Workflow Automation</a>
+                <a href="fractional-services.html">Fractional Services</a>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <a href="our-work.html">Our Work</a>
+                <a href="our-thinking.html">Our Thinking</a>
+                <a href="tag-in-action.html">TAG in action</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 TAG. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+    <script src="dropdown-handler.js"></script>
+</body>
+</html>

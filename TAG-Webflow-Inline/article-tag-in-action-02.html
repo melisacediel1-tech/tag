@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The One-Person Team Capability System: Value Creation by Design - TAG</title>
+    <meta name="description" content="Explore how systems-first thinking transforms organizational performance and creates sustainable competitive advantage.">
+    
+    <!-- Preload critical fonts -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" as="style">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://d2xsxph8kpxj0f.cloudfront.net/310519663397493018/behwqDBXQJFSAV5v6UzR8C/favicon-tag_4723be1e.png">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --turquoise: #00af8d;
+            --neon-green: #94ce15;
+            --orange: #e84005;
+            --yellow: #efa726;
+            --dark-blue: #181921;
+            --blue-gray: #99aaa6;
+            --white: #ffffff;
+            --text-dark: #859390;
+            --font-family: 'Antipasto', 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--dark-blue);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--dark-blue);
+            padding: 1rem 0;
+            position: relative;
+            z-index: 50;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .top-bar-logo {
+            height: 1.5rem;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+            display: block;
+            line-height: 1;
+        }
+
+        .top-bar-logo:hover {
+            opacity: 1;
+        }
+
+        /* Navbar Container - Sticky */
+        #navbar-container {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        /* Navigation */
+        nav {
+            position: relative;
+            background-color: var(--white);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            padding-left: 10%;
+        }
+
+        .nav-logo {
+            height: 3rem;
+        }
+
+        .nav-logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            margin-left: -11%;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            list-style: none;
+            margin-left: auto;
+            margin-right: -2%;
+        }
+
+        .nav-links a {
+            color: var(--dark-blue);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--turquoise);
+        }
+
+        .nav-links .dropdown {
+            position: relative;
+        }
+
+        .nav-links .dropdown-btn {
+            background: none;
+            border: none;
+            color: var(--dark-blue);
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: color 0.3s;
+            padding: 0;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+
+        .nav-links .dropdown-btn:hover {
+            color: var(--turquoise);
+        }
+
+        .dropdown-icon {
+            width: 1rem;
+            height: 1rem;
+            display: inline-block;
+            margin-left: 0.3rem;
+            vertical-align: middle;
+        }
+
+        .nav-separator {
+            width: 1px;
+            height: 1.5rem;
+            background-color: var(--blue-gray);
+            opacity: 0.3;
+            list-style: none;
+        }
+
+        .nav-links .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 0.5rem);
+            left: 0;
+            background-color: var(--white);
+            border: 1px solid var(--blue-gray);
+            border-radius: 0.5rem;
+            min-width: 200px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .nav-links .dropdown-menu::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 0;
+            right: 0;
+            height: 10px;
+        }
+
+        .nav-links .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--dark-blue);
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links .dropdown-menu a:hover {
+            background-color: #f0f0f0;
+            color: var(--turquoise);
+        }
+
+        .contact-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            background-color: var(--orange);
+            color: var(--white);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 5, 0.3);
+        }
+
+        /* PAGE CONTENT */
+        .page-content {
+            padding-top: 2rem;
+        }
+
+        /* HEADER NAVIGATION */
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .nav-back {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--yellow);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .nav-back:hover {
+            gap: 1rem;
+        }
+
+        .case-counter {
+            color: var(--blue-gray);
+            font-size: 0.9rem;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            height: 500px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(24, 25, 33, 0.6);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            padding: 3rem;
+            color: var(--white);
+        }
+
+        .case-badge {
+            display: inline-block;
+            background: var(--yellow);
+            color: var(--dark-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            display: grid;
+            grid-template-columns: 0.6fr 2fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        /* PROJECT DETAILS BOX */
+        .project-details {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 2rem;
+            height: fit-content;
+            transition: all 0.3s;
+        }
+
+        .project-details:hover {
+            border-color: var(--turquoise);
+            box-shadow: 0 0 20px rgba(0, 175, 141, 0.2);
+        }
+
+        .project-details h3 {
+            color: var(--yellow);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .detail-item {
+            margin-bottom: 2rem;
+        }
+
+        .detail-label {
+            color: var(--blue-gray);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .detail-value {
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* TECH STACK */
+        .tech-stack {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+            transition: all 0.3s;
+        }
+
+        .tech-stack:hover {
+            border-color: var(--turquoise);
+            box-shadow: 0 0 20px rgba(0, 175, 141, 0.2);
+        }
+
+        .tech-stack h3 {
+            color: var(--orange);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tech-icons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tech-icon {
+            width: 3rem;
+            height: 3rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .tech-icon:hover {
+            background: rgba(0, 175, 141, 0.1);
+            border-color: var(--turquoise);
+        }
+
+        /* CONTENT COLUMN */
+        .content-column {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .content-section {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .section-icon {
+            width: 3rem;
+            height: 3rem;
+            min-width: 3rem;
+            background: rgba(0, 175, 141, 0.1);
+            border: 1px solid rgba(0, 175, 141, 0.3);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-icon svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            fill: var(--turquoise);
+        }
+
+        .section-content h2 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-content p {
+            color: var(--text-dark);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* RESULTS SECTION */
+        .results-section {
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .results-section h2 {
+            color: var(--white);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .results-grid {
+            display: block;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .results-grid:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--turquoise);
+            box-shadow: 0 0 20px rgba(0, 175, 141, 0.2);
+        }
+
+        .result-card {
+            display: none;
+        }
+
+        .result-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--turquoise);
+            box-shadow: 0 0 20px rgba(0, 175, 141, 0.2);
+            transform: translateY(-8px);
+        }
+
+        .result-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 0.5rem;
+        }
+
+        .result-label {
+            color: var(--blue-gray);
+            font-size: 0.95rem;
+        }
+
+        .results-grid p {
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 0 0 1.5rem 0;
+        }
+
+        .results-grid p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* TABLE STYLING */
+        .content-section table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .content-section table thead {
+            background: rgba(255, 255, 255, 0.08);
+            border-bottom: 2px solid var(--yellow);
+        }
+
+        .content-section table th {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .content-section table td {
+            padding: 1rem 1.5rem;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .content-section table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .content-section table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .results-grid a {
+            color: var(--yellow);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .results-grid a:hover {
+            color: var(--white);
+            text-decoration: underline;
+        }
+
+        /* NAVIGATION SECTION */
+        .navigation-section {
+            display: flex;
+            justify-content: flex-end;
+            gap: 2rem;
+            margin-top: 4rem;
+            margin-bottom: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-button {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            width: 100%;
+            max-width: 50%;
+        }
+
+        .nav-button:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--turquoise);
+            box-shadow: 0 0 20px rgba(0, 175, 141, 0.2);
+        }
+
+        .nav-button.prev {
+            justify-content: flex-start;
+        }
+
+        .nav-button.next {
+            justify-content: flex-end;
+        }
+
+        .nav-label {
+            font-size: 0.85rem;
+            color: var(--blue-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-top: 0.5rem;
+        }
+
+        .nav-arrow {
+            font-size: 1.5rem;
+            color: var(--neon-green);
+            transition: all 0.3s;
+        }
+
+        .nav-button.prev:hover .nav-arrow {
+            transform: translateX(-5px);
+        }
+
+        .nav-button.next:hover .nav-arrow {
+            transform: translateX(5px);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .results-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-meta {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .navigation-section {
+                grid-template-columns: 1fr;
+            }
+
+            .header-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                height: 300px;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero-content {
+                padding: 1.5rem;
+            }
+        }
+
+        /* FOOTER STYLES */
+        footer {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-section a {
+            display: block;
+            margin-bottom: 0.75rem;
+            color: var(--blue-gray);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--turquoise);
+        }
+
+        .footer-logo {
+            height: 3rem;
+            width: auto;
+            margin-bottom: 1rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom-links a {
+            color: var(--blue-gray);
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: color 0.3s;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--turquoise);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: var(--blue-gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--blue-gray);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--blue-gray);
+        }
+
+        .footer-logo {
+            height: 3rem;
+            width: auto;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        /* ===== RESPONSIVE OPTIMIZATION (PANTALLAS GRANDES) ===== */
+        /* IMPORTANTE: 1440x900 es INTOCABLE. Estos cambios solo aplican a pantallas > 1440px */
+
+        @media (min-width: 1600px) {
+            .proof-elements { padding: 8rem 0; }
+            .problems { padding: 8rem 0; }
+            .video-section { padding: 8rem 0; }
+            .meets-guide { padding: 8rem 0; }
+            .tech-stack { padding: 8rem 0; }
+            .insights { padding: 8rem 0; }
+            .hero-image { max-width: 110%; }
+            .hero-pattern { max-width: 110%; }
+            .problems h2, .video-section h2, .meets-guide h2, .insights h2 { font-size: 3.2rem; }
+            .tech-stack h2 { font-size: 2.8rem; }
+        }
+
+        @media (min-width: 1920px) {
+            .proof-elements { padding: 10rem 0; }
+            .problems { padding: 10rem 0; }
+            .video-section { padding: 10rem 0; }
+            .meets-guide { padding: 10rem 0; }
+            .tech-stack { padding: 10rem 0; }
+            .insights { padding: 10rem 0; }
+            .problems h2, .video-section h2, .meets-guide h2, .insights h2 { font-size: 3.5rem; }
+        }
+    </style>
+    <!-- Mobile styles - loaded after inline styles to ensure proper override -->
+    <link rel="stylesheet" href="navbar-mobile-styles.css?v=2">
+</head>
+<body>
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-content">
+            <a href="https://aimcollab.com/" target="_blank" rel="noopener noreferrer">
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663397493018/behwqDBXQJFSAV5v6UzR8C/logo-aim_f30714c3.webp" alt="AIM" class="top-bar-logo">
+            </a>
+            <a href="https://www.bigaps.com/" target="_blank" rel="noopener noreferrer">
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663397493018/behwqDBXQJFSAV5v6UzR8C/logo-big_89fdd27e.png" alt="BIG" class="top-bar-logo">
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- NAVIGATION DESKTOP ONLY -->
+<nav>
+    <div class="container">
+        <div class="nav-content">
+            <a href="index.html" class="nav-logo-link" id="nav-logo-link">
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663397493018/behwqDBXQJFSAV5v6UzR8C/PrimarylogoTAGforclearbackground_e4900ec5.png" alt="TAG" class="nav-logo">
+            </a>
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <button class="dropdown-btn">Services <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                    <div class="dropdown-menu">
+                        <a href="systems-architecture.html" id="nav-systems-arch">Systems Architecture</a>
+                        <a href="talent-capability.html" id="nav-talent-cap">Talent Capability</a>
+                        <a href="workflow-automation.html" id="nav-workflow-auto">Workflow Automation</a>
+                        <a href="fractional-services.html" id="nav-fractional">Fractional Services</a>
+                    </div>
+                </li>
+                <li><a href="our-work.html" id="nav-our-work">Our Work</a></li>
+                <li class="dropdown">
+                    <button class="dropdown-btn">Insights <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                    <div class="dropdown-menu">
+                        <a href="our-thinking.html" id="nav-our-thinking">Our Thinking</a>
+                        <a href="tag-in-action.html" id="nav-tag-in-action">TAG in Action</a>
+                    </div>
+                </li>
+                <li><a href="about.html" id="nav-about">About</a></li>
+                <li class="nav-separator"></li>
+                <li><a href="contact.html" id="nav-contact-link"><button class="contact-btn" id="nav-contact">Contact</button></a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content">
+        <div class="container">
+            <!-- HEADER NAVIGATION -->
+            <div class="header-nav">
+                <a href="tag-in-action.html" class="nav-back">← All articles</a>
+                <span class="case-counter">ARTICLE 02 / 05</span>
+            </div>
+
+            <!-- HERO SECTION -->
+            <section class="hero">
+                <img src="/webdev-static-assets/article-02-hero.jpg" alt="Value Stream Flow" class="hero-image">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <span class="case-badge">ARTICLE 02</span>
+                    <h1>Understanding Value Stream Flow: The Key to AI Adoption Success</h1>
+                    <div class="hero-meta">
+                        <span class="meta-badge">AI and Systems-First Performance</span>
+                        <span class="meta-badge">⏱ 5 minutes</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MAIN CONTENT -->
+            <div class="main-content">
+                <!-- LEFT COLUMN: PROJECT DETAILS -->
+                <div>
+                    <!-- PROJECT DETAILS BOX -->
+                    <div class="project-details">
+                        <h3>Article Details</h3>
+                        <div class="detail-item">
+                            <span class="detail-label">Author</span>
+                            <span class="detail-value">Paul Poirier</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Estimated Reading Time</span>
+                            <span class="detail-value">5 minutes</span>
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <!-- RIGHT COLUMN: CONTENT -->
+                <div class="content-column">
+                    <div class="content-section">
+                        <div class="section-content">
+                            <p>Most leaders believe their struggle with AI adoption is about technology, age, or capability. It is not.</p>
+
+                            <p>The real issue is far more fundamental. It is the same issue I saw repeatedly over the last twenty years as a lean specialist across more than ten industries. The failure is not about people. It is about the value streams and processes people work inside.</p>
+
+                            <p>I am sixty-five years old. I did not grow up with smartphones, cloud systems, or generative AI. But my team and I are adopting AI successfully while many organizations are not seeing meaningful results.</p>
+
+                            <p>According to KPMG, ninety-three percent of Canadian companies are using AI in some form, while only two percent are reporting meaningful return on investment.<sup>1</sup> The adoption gap is not small. It is structural.</p>
+
+                            <p>The question is why.</p>
+
+                            <p>The answer is not what most leaders assume.</p>
+
+                            <h3>AI Success Starts Before the Tool</h3>
+
+                            <p>For me, the turning point was not about the technology. It was about going back to the fundamentals I learned decades ago.</p>
+
+                            <p>Value stream mapping. Process mapping. Flow analysis. Waste identification. These disciplines teach leaders to see what is invisible. When I applied those same methods to the way my team works with AI, everything changed.</p>
+
+                            <p>Our marketing workflow improved significantly. Our service delivery time dropped. My own ability to focus and execute increased more in six months than it had in years. AI did not replace my capability. It amplified it. It also amplified the capability of every team member who adopted it.</p>
+
+                            <p>But the reason it worked had nothing to do with willpower, age, or comfort with technology. It worked because we designed the flow first. AI was added last.</p>
+
+                            <h3>The Workload Was Not the Real Problem</h3>
+
+                            <p>Before discovering what was truly possible, I had a moment with my team that revealed something important.</p>
+
+                            <p>We were not struggling with workload. We were struggling with the shape of the work. Information was not moving cleanly. Handoffs were inconsistent. Some work piled up while other work stalled. People were not the issue. The flow was the issue.</p>
+
+                            <p>When we mapped the value stream, we could suddenly see the friction. We could see the waste. We could see where we were trying to compensate with effort instead of system design. Without mapping the work, we would have continued blaming symptoms instead of addressing the root cause.</p>
+
+                            <p>This experience brought a humbling realization.</p>
+
+                            <p>I am not smarter than any other leader. I am not faster. I am not more technical. The only advantage I had was training. Lean taught me how to see flow. It taught me how to see the invisible. It taught me how to understand what many leaders overlook because they were never trained to look at systems in this way.</p>
+
+                            <p>That training also taught me something else: knowledge transfer only becomes capability when it is reinforced by a system. Training without reinforcement disappears. Learning becomes performance only when the system makes the right application visible, repeatable, and supported.</p>
+
+                            <h3>Why Most Organizations Struggle With AI</h3>
+
+                            <p>This is why most organizations struggle with AI adoption.</p>
+
+                            <p>They introduce the tool without designing the flow. They train the people without designing the system that makes the training stick. They blame talent instead of examining the structure talent works inside. They assume adoption will happen because the software exists. They assume people will adapt because they were told to adapt.</p>
+
+                            <p>But people do not adopt new tools effectively inside broken systems. They cannot.</p>
+
+                            <p>Systems shape behavior. Systems shape decisions. Systems shape performance.</p>
+
+                            <p>Most leaders do not see this because they do not map the flow of information, materials, or talent. They do not walk the process. They do not go to where the work actually happens.</p>
+
+                            <p>In lean, this is called Gemba. Going to Gemba does not mean reviewing dashboards or reading reports. It means tracing the real flow of work. It means seeing how information moves, where decisions stall, where handoffs break, and where people are forced to compensate for weak design.</p>
+
+                            <p>If leaders walked the flow, they would see immediately why adoption fails. They would see the bottlenecks. They would see the confusion. They would see the workarounds. They would see that the issue is not the people. The issue is the pathway people are being asked to walk.</p>
+
+                            <h3>AI Amplifies the System It Enters</h3>
+
+                            <p>AI does not fix a broken flow. It amplifies it.</p>
+
+                            <p>If the value stream is clear, AI can accelerate performance. If the value stream is fragmented, AI accelerates fragmentation. If decisions are clean, AI helps people move faster. If decisions are unclear, AI produces more output into the same confusion.</p>
+
+                            <p>That is why the sequence matters.</p>
+
+                            <p>Do not start with the tool. Start with the system.</p>
+
+                            <p>The organizations that succeed with AI are the ones that map, walk, redesign, and remove friction. They treat AI as an amplifier of human capability, not a replacement for it and not a shortcut around system design.</p>
+
+                            <p>This is the difference between adoption and installation. Installation means the tool exists. Adoption means the tool is integrated into the way work flows. Performance only improves when adoption is supported by a system strong enough to carry it.</p>
+
+                            <h3>The Leadership Lesson</h3>
+
+                            <p>The greatest lesson in all of this is simple.</p>
+
+                            <p>If you want to adopt AI successfully, you must design the flow it will operate inside.</p>
+
+                            <p>Choose one workflow in your business and map it from beginning to end. Walk the steps. Identify where decisions stall. Identify where information gets stuck. Identify where teams compensate with effort instead of structure. This single action will show you why adoption is failing and what must be redesigned for AI to actually create value.</p>
+
+                            <p>My success at sixty-five is not about being exceptional. It is about being trained to see what most leaders were never taught to see. It is about systems that support knowledge transfer. It is about treating AI as an amplifier instead of a bandage. It is about understanding that performance is created by the flow, not by effort alone.</p>
+
+                            <p>AI will not replace your team. But if you design the right value stream flow, AI can amplify your team beyond what most leaders believe is possible.</p>
+
+                            <h3>Do Not Wait. Take the Following Action.</h3>
+
+                            <p>Select one workflow where AI is already being used or considered. Map the workflow before and after the tool. Identify where information slows, where decisions stall, where handoffs break, and where people are compensating with extra effort.</p>
+
+                            <p>Then redesign the flow before adding more technology.</p>
+
+                            <p>If you are ready to adopt AI through system design instead of tool-first experimentation, connect with TAG to build the value stream flow that allows human capability and technology to work together.</p>
+
+nt opportunity for individuals who embrace this approach.</p>
+
+                            <p>The people who learn to operate integrated systems will become more valuable, not less. They will understand how information flows, how decisions are made, how standards are protected, and how AI can support execution without replacing judgment.</p>
+
+                            <p>In administrative roles, this means moving from task support to operational coordination and decision support. In marketing, it means moving from content production to message architecture, audience alignment, and evidence-based communication. In sales, it means moving from activity tracking to relationship intelligence, follow-up discipline, and value delivery.</p>
+
+                            <p>The pattern is the same across functions. The work becomes less about doing what is repetitive and more about strengthening what matters. This does not eliminate the need for teams. It raises the standard for how teams are designed. A strong one-person team capability does not isolate people. It creates clearer operators who can connect into larger systems with less friction and more contribution.</p>
+
+                            <h3>The Leadership Responsibility</h3>
+
+                            <p>Leaders have a responsibility to design the conditions for this capability to emerge.</p>
+
+                            <p>It is not enough to give people more tools and tell them to adapt. It is not enough to introduce AI and assume adoption will happen. It is not enough to ask for more output without removing the friction that consumes capacity.</p>
+
+                            <p>Leaders must inspect the system. They must identify where people are doing mundane work that should be automated, standardized, sequenced, or eliminated. They must clarify decision rights, define standards, connect tools, and make the invisible structure of work visible enough to improve. When leaders do this, individuals are no longer forced to carry complexity alone. The system carries more of the burden. Talent is freed to create value. Performance becomes more deliberate.</p>
+
+                            <h3>Do Not Wait. Take the Following Action.</h3>
+
+                            <p>Choose one role in your organization where a capable person is carrying too much operational friction. Map the work they perform across one week. Separate the work into three categories: mundane tasks, coordination burden, and value-creating contribution.</p>
+
+                            <p>Then ask one question: What must the system remove, integrate, or automate so this person can spend more time creating and delivering value? That question will reveal the real opportunity.</p>
+
+                            <p>The one-person team capability is not about doing more with less. It is about designing better so people can contribute at a higher level. When systems reduce friction, talent rises. When talent is focused on value creation, performance follows. That is the future of work worth building.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABOUT THE AUTHOR SECTION -->
+            <section class="results-section">
+                <h2>About the Author</h2>
+                <div class="results-grid">
+                    <p>Paul Poirier is the co-founder of AIM, BIG, and TAG, the unified systems-first ecosystem delivering fractional services that help leaders improve commercial growth, financial enablement, and human performance through clarity, alignment, and disciplined execution. His work integrates lean manufacturing, systems thinking, talent development, and operational design to help organizations operate with disciplined simplicity.</p>
+                    <p>Before building this ecosystem with his business partners, Paul spent fourteen years with UPS, beginning as a driver and later serving as Canada's Call Center Manager and a Sales Manager in Ontario. After UPS, he became a lean manufacturing specialist, helping organizations across more than ten industries successfully transform how they operated with the support of Industry Canada, IRAP, and ACOA. These experiences shaped his conviction that systems and standards, not people, determine long-term performance and execution reliability.</p>
+                    <p>Paul later developed the Trust Lens Framework to help leaders understand a critical truth about human performance. Even the best-designed systems require people who are willing to adopt them. The Trust Lens provides a simple way to identify individuals who are open to change and aligned with progress, versus those who create friction or undermine execution. This framework anchors his belief that talent performance is a system of both structure and behavior, and that alignment must be visible before performance can scale.</p>
+                    <p>Today, Paul uses this multidisciplinary background to help distributed organizations and SMBs build systems that scale. His approach begins by creating focus, eliminating noise and ambiguity so leaders can execute with discipline and simplicity. By reducing complexity and establishing clear lines of information flow, Paul helps organizations create environments where people perform at their potential because the system enables them to stay focused, aligned, and consistent.</p>
+                    <p>Paul believes unequivocally that systems, not people, determine performance. When leaders fix the system, results improve predictably and the team rises to its potential.</p>
+                </div>
+            </section>
+
+            <!-- REFERENCES SECTION -->
+            <section class="results-section">
+                <h2>References</h2>
+                <div class="results-grid">
+                    <p><strong>1. The Globe and Mail,</strong> <a href="https://www.theglobeandmail.com/business/article-return-on-generative-ai-investments-survey-2-canadian-businesses/" target="_blank">Return on generative AI investments survey: 2% of Canadian businesses seeing meaningful ROI</a>.</p>
+                </div>
+            </section>
+
+            <!-- NAVIGATION SECTION -->
+            <div class="navigation-section">
+                <a href="article-tag-in-action-01.html" class="nav-button prev">
+                <div style="text-align: left;">
+                    <div class="nav-label">← Previous</div>
+                    <div class="nav-title">The One-Person Team Capability System: Value Creation by Design</div>
+                </div>
+            </a>
+                <a href="article-tag-in-action-03.html" class="nav-button next">
+                <div style="text-align: right;">
+                    <div class="nav-label">Next →</div>
+                    <div class="nav-title">The Irony of AI, Lean, and Value Stream Flow</div>
+                </div>
+            </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 9: Footer -->
+            <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <a href="index.html">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663397493018/RtUPfWsgEAaldZbl.png" alt="TAG" class="footer-logo">
+                </a>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <a href="systems-architecture.html">Systems Architecture</a>
+                <a href="talent-capability.html">Talent Capability</a>
+                <a href="workflow-automation.html">Workflow Automation</a>
+                <a href="fractional-services.html">Fractional Services</a>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <a href="our-work.html">Our Work</a>
+                <a href="our-thinking.html">Our Thinking</a>
+                <a href="tag-in-action.html">TAG in action</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 TAG. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+    <script src="dropdown-handler.js"></script>
+</body>
+</html>

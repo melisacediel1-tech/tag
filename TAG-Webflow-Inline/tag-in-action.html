@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAG in Action - TAG</title>
+    <meta name="description" content="TAG in Action - Real-world insights and practical advice from TAG's leadership team.">
+    
+    <!-- Preload critical fonts -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" as="style">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://d2xsxph8kpxj0f.cloudfront.net/310519663397493018/behwqDBXQJFSAV5v6UzR8C/favicon-tag_4723be1e.png">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --turquoise: #00af8d;
+            --neon-green: #94ce15;
+            --orange: #e84005;
+            --yellow: #efa726;
+            --dark-blue: #181921;
+            --blue-gray: #99aaa6;
+            --white: #ffffff;
+            --text-dark: #859390;
+            --font-family: 'Antipasto', 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--dark-blue);
+            padding: 1rem 0;
+            position: relative;
+            z-index: 50;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .top-bar-logo {
+            height: 1.5rem;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+            display: block;
+            line-height: 1;
+        }
+
+        .top-bar-logo:hover {
+            opacity: 1;
+        }
+
+        /* Navbar Container - Sticky */
+        #navbar-container {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        /* Navigation */
+        nav {
+            position: relative;
+            background-color: var(--white);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            
+        }
+
+        .nav-logo {
+            height: 3rem;
+        }
+
+        .nav-logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            list-style: none;
+            margin-left: auto;
+            
+        }
+
+        .nav-links a {
+            color: var(--dark-blue);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--turquoise);
+        }
+
+        .nav-links .dropdown {
+            position: relative;
+        }
+
+        .nav-links .dropdown-btn {
+            background: none;
+            border: none;
+            color: var(--dark-blue);
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: color 0.3s;
+            padding: 0;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+
+        .nav-links .dropdown-btn:hover {
+            color: var(--turquoise);
+        }
+
+        .dropdown-icon {
+            width: 1rem;
+            height: 1rem;
+            display: inline-block;
+            margin-left: 0.3rem;
+            vertical-align: middle;
+        }
+
+        .nav-separator {
+            width: 1px;
+            height: 1.5rem;
+            background-color: var(--blue-gray);
+            opacity: 0.3;
+            list-style: none;
+        }
+
+        .nav-links .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 0.5rem);
+            left: 0;
+            background-color: var(--white);
+            border: 1px solid var(--blue-gray);
+            border-radius: 0.5rem;
+            min-width: 200px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .nav-links .dropdown-menu::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 0;
+            right: 0;
+            height: 10px;
+        }
+
+        .nav-links .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--dark-blue);
+            text-decoration: none;
+            transition: background-color 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .nav-links .dropdown-menu a:hover {
+            background-color: var(--blue-gray);
+            background-color: rgba(153, 170, 166, 0.1);
+            color: var(--turquoise);
+        }
+
+        .contact-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            background-color: var(--orange);
+            color: var(--white);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 5, 0.3);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background-color: #efa726;
+            padding: 4rem 0;
+            display: flex;
+            align-items: center;
+            min-height: 650px;
+            position: relative;
+            overflow: hidden;
+            height: 650px !important;
+            box-sizing: border-box;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://files.manuscdn.com/user_upload_by_module/session_file/310519663397493018/RHbDihkCqKsuHBac.png');
+            background-position: left center;
+            background-repeat: no-repeat;
+            background-size: 35% auto;
+            opacity: 0.55;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-content {
+            display: contents;
+        }
+
+        .hero-text {
+            padding: 3rem 0;
+            padding-left: 0;
+            max-width: 550px;
+            color: #ffffff;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            word-spacing: 0.05em;
+            color: #181921;
+        }
+
+        .hero-text h1 span {
+            color: #ffffff !important;
+            display: block;
+            font-size: 4rem;
+            font-weight: 700;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            color: #181921;
+            line-height: 1.4;
+        }
+
+        .hero-text p {
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            opacity: 1;
+            line-height: 1.5;
+            color: #181921;
+            max-width: 520px;
+        }
+
+        @keyframes slideInFromRight {
+            from {
+                transform: translateX(-200px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(20px);
+                opacity: 1;
+            }
+        }
+
+        .hero-pattern {
+            width: 100%;
+            height: auto;
+            max-width: 400px;
+            object-fit: contain;
+            transform: translateX(20px);
+            animation: slideInFromRight 1s ease-out forwards;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-section a {
+            display: block;
+            margin-bottom: 0.75rem;
+            color: var(--blue-gray);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--turquoise);
+        }
+
+        .footer-logo {
+            height: 3rem;
+            width: auto;
+            margin-bottom: 1rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom-links a {
+            color: var(--blue-gray);
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: color 0.3s;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--turquoise);
+        }
+
+        /* CASE STUDIES SECTION */
+        .case-studies {
+            background-color: var(--dark-blue);
+            padding: 5rem 0;
+        }
+
+        .case-studies-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .case-studies-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .case-studies-header p {
+            font-size: 1.1rem;
+            color: var(--blue-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* FILTERS */
+        .filters-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            border: 1px solid rgba(153, 170, 166, 0.5);
+            background-color: transparent;
+            color: var(--blue-gray);
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: var(--font-family);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--orange);
+            color: var(--orange);
+        }
+
+        .filter-btn.active {
+            background-color: var(--orange);
+            color: var(--white);
+            border-color: var(--orange);
+        }
+
+        /* CASE STUDIES GRID */
+        .case-studies-wrapper {
+            position: relative;
+        }
+
+        .case-studies-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .case-study-card {
+            background-color: rgba(40, 43, 53, 0.65);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(153, 170, 166, 0.5);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .case-study-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--yellow);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 20px rgba(239, 167, 38, 0.3);
+        }
+
+        .case-study-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .case-study-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .case-study-number {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--yellow);
+            margin-bottom: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        .case-study-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .case-study-meta {
+            font-size: 0.9rem;
+            color: var(--blue-gray);
+            margin-bottom: 1rem;
+        }
+
+        .case-study-description {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        .case-study-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .case-study-tag {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--blue-gray);
+        }
+
+        .case-study-link {
+            color: var(--yellow);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .case-study-link:hover {
+            color: var(--yellow);
+            gap: 0.75rem;
+        }
+
+        /* NAVIGATION CONTROLS */
+        .case-studies-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .control-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--orange);
+            background-color: transparent;
+            color: var(--orange);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-family: var(--font-family);
+        }
+
+        .control-btn:hover {
+            background-color: var(--orange);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            border-color: var(--blue-gray);
+            color: var(--blue-gray);
+        }
+
+        .control-btn:disabled:hover {
+            background-color: transparent;
+            transform: scale(1);
+        }
+
+        .control-indicator {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark-blue);
+            min-width: 60px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .case-studies-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .case-studies-header h2 {
+                font-size: 2rem;
+            }
+
+            .filters-container {
+                gap: 0.75rem;
+            }
+
+            .filter-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .case-studies-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .case-studies-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .case-study-title {
+                font-size: 1.2rem;
+            }
+
+            .filters-container {
+                gap: 0.5rem;
+            }
+
+            .filter-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* ===== RESPONSIVE OPTIMIZATION (PANTALLAS GRANDES) ===== */
+        /* IMPORTANTE: 1440x900 es INTOCABLE. Estos cambios solo aplican a pantallas > 1440px */
+
+        @media (min-width: 1600px) {
+            .proof-elements { padding: 8rem 0; }
+            .problems { padding: 8rem 0; }
+            .video-section { padding: 8rem 0; }
+            .meets-guide { padding: 8rem 0; }
+            .tech-stack { padding: 8rem 0; }
+            .insights { padding: 8rem 0; }
+            .hero-image { max-width: 110%; }
+            .hero-pattern { max-width: 110%; }
+            .problems h2, .video-section h2, .meets-guide h2, .insights h2 { font-size: 3.2rem; }
+            .tech-stack h2 { font-size: 2.8rem; }
+        }
+
+        @media (min-width: 1920px) {
+            .proof-elements { padding: 10rem 0; }
+            .problems { padding: 10rem 0; }
+            .video-section { padding: 10rem 0; }
+            .meets-guide { padding: 10rem 0; }
+            .tech-stack { padding: 10rem 0; }
+            .insights { padding: 10rem 0; }
+            .problems h2, .video-section h2, .meets-guide h2, .insights h2 { font-size: 3.5rem; }
+        }
+    </style>
+    <!-- Mobile styles - loaded after inline styles to ensure proper override -->
+    <link rel="stylesheet" href="navbar-mobile-styles.css?v=2">
+    <!-- Mobile styles - loaded after inline styles to ensure proper override -->
+</head>
+<body>
+    <!-- Navigation will be loaded dynamically by navbar.js -->
+    <!-- This keeps navbar.html as the single source of truth -->
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                <h1>TAG<span>in action</span></h1>
+                <p class="subtitle">Where thinking becomes doing</p>
+                <p>See how organizations turn strategic thinking into decisive action. Discover the systems and approaches that transform ambitious visions into sustainable performance.</p>
+            </div>
+            <div class="hero-visual">
+                <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663397493018/HdjXhSItJbZXewSd.png" alt="TAG Dashboard" class="hero-pattern" />
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASE STUDIES SECTION -->
+    <section class="case-studies">
+        <div class="container">
+            <div class="case-studies-header">
+                <h2>Our articles</h2>
+                <p>Explore how leading organizations think about systems, talent, and performance.</p>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="filters-container">
+                <button class="filter-btn active" data-filter="all">All articles</button>
+                <button class="filter-btn" data-filter="systems-first">Systems-First Leadership</button>
+                <button class="filter-btn" data-filter="talent-performance">Talent and Performance Architecture</button>
+                <button class="filter-btn" data-filter="ai-systems">AI and Systems-First Performance</button>
+            </div>
+
+            <!-- CASE STUDIES GRID -->
+            <div class="case-studies-wrapper">
+                <div class="case-studies-grid" id="caseStudiesGrid">
+                    <!-- Cases will be generated by JavaScript -->
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+            <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <a href="index.html">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663397493018/RtUPfWsgEAaldZbl.png" alt="TAG" class="footer-logo">
+                </a>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <a href="systems-architecture.html">Systems Architecture</a>
+                <a href="talent-capability.html">Talent Capability</a>
+                <a href="workflow-automation.html">Workflow Automation</a>
+                <a href="fractional-services.html">Fractional Services</a>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <a href="our-work.html">Our Work</a>
+                <a href="our-thinking.html">Our Thinking</a>
+                <a href="tag-in-action.html">TAG in action</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 TAG. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Load correct navbar based on viewport
+        if (window.innerWidth <= 768) {
+            const script = document.createElement('script');
+            script.src = 'navbar-mobile.js?v=4';
+            document.body.appendChild(script);
+        } else {
+            const script = document.createElement('script');
+            script.src = 'navbar-desktop.js?v=4';
+            document.body.appendChild(script);
+        }
+    </script>
+    <script src="dropdown-handler.js"></script>
+    
+    <script>
+        // CASE STUDIES DATA
+        const caseStudies = [
+            {
+                id: 1,
+                number: 'ARTICLE 01',
+                title: 'The One-Person Team Capability System: Value Creation by Design',
+                category: 'Talent and Performance Architecture',
+                duration: 'Read',
+                description: 'Discover how systems-first design removes friction, reduces cognitive load, and enables individuals to create value at a higher level.',
+                tags: ['Capability Systems', 'Individual Performance', 'Value Creation'],
+                image: '/webdev-static-assets/article-01-hero.jpg',
+                filter: 'talent-performance',
+                link: 'article-tag-in-action-01.html'
+            },
+            {
+                id: 2,
+                number: 'ARTICLE 02',
+                title: 'Understanding Value Stream Flow: The Key to AI Adoption Success',
+                category: 'AI and Systems-First Performance',
+                duration: 'Read',
+                description: 'Learn why value stream flow is the foundation for successful AI adoption and how to map and optimize your organization\'s workflows.',
+                tags: ['Value Stream Flow', 'AI Adoption', 'Process Optimization'],
+                image: '/webdev-static-assets/article-02-hero.jpg',
+                filter: 'ai-systems',
+                link: 'article-tag-in-action-02.html'
+            },
+            {
+                id: 3,
+                number: 'ARTICLE 03',
+                title: 'The Irony of AI, Lean, and Value Stream Flow',
+                category: 'Systems-First Leadership',
+                duration: 'Read',
+                description: 'Explore why organizations fail at transformation and how visibility into value stream flow is the competitive advantage that changes everything.',
+                tags: ['Lean Management', 'System Visibility', 'Transformation'],
+                image: '/webdev-static-assets/article-03-hero.jpg',
+                filter: 'systems-first',
+                link: 'article-tag-in-action-03.html'
+            },
+            {
+                id: 4,
+                number: 'ARTICLE 04',
+                title: 'What UPS Taught Me About Systems-First Leadership',
+                category: 'Systems-First Leadership',
+                duration: 'Read',
+                description: 'Discover how disciplined systems create focus, eliminate overwhelm, and unlock consistent performance that effort alone cannot produce.',
+                tags: ['Systems Design', 'Operational Excellence', 'Leadership'],
+                image: '/webdev-static-assets/article-04-hero.jpg',
+                filter: 'systems-first',
+                link: 'article-tag-in-action-04.html'
+            }
+        ];
+
+        // STATE
+        let currentFilter = 'all';
+
+        // RENDER FUNCTION
+        function renderCaseStudies() {
+            const grid = document.getElementById('caseStudiesGrid');
+            
+            // Add fade-out animation
+            grid.style.opacity = '0';
+            grid.style.transform = 'translateY(10px)';
+            grid.style.transition = 'all 0.3s ease-out';
+            
+            setTimeout(() => {
+                grid.innerHTML = '';
+
+                // Filter cases
+                const filteredCases = currentFilter === 'all' 
+                    ? caseStudies 
+                    : caseStudies.filter(c => c.filter === currentFilter);
+
+                // Render cards
+                filteredCases.forEach((caseStudy, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'case-study-card';
+                    card.style.animationDelay = `${index * 0.1}s`;
+                    card.innerHTML = `
+                        <img src="${caseStudy.image}" alt="${caseStudy.title}" class="case-study-image">
+                        <div class="case-study-content">
+                            <div class="case-study-number">${caseStudy.number}</div>
+                            <h3 class="case-study-title">${caseStudy.title}</h3>
+                            <div class="case-study-meta">${caseStudy.category} • ${caseStudy.duration}</div>
+                            <p class="case-study-description">${caseStudy.description}</p>
+                            <div class="case-study-tags">
+                                ${caseStudy.tags.map(tag => `<span class="case-study-tag">${tag}</span>`).join('')}
+                            </div>
+                            <a href="${caseStudy.link}" class="case-study-link">Read full article <span>→</span></a>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+                
+                // Fade in animation
+                setTimeout(() => {
+                    grid.style.opacity = '1';
+                    grid.style.transform = 'translateY(0)';
+                    grid.style.transition = 'all 0.4s ease-out';
+                }, 10);
+            }, 200);
+        }
+
+        // FILTER BUTTONS
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderCaseStudies();
+            });
+        });
+
+        // INITIAL RENDER
+        renderCaseStudies();
+    </script>
+</body>
+</html>

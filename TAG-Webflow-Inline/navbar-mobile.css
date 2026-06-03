@@ -1,0 +1,278 @@
+/* Mobile Navigation Styles */
+
+/* Hamburger button */
+.hamburger-btn {
+    display: none !important;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.hamburger-btn span {
+    width: 1.5rem;
+    height: 2px;
+    background-color: var(--dark-blue);
+    transition: all 0.3s;
+    display: block;
+}
+
+.hamburger-btn.active span:nth-child(1) {
+    transform: rotate(45deg) translate(0.5rem, 0.5rem);
+}
+
+.hamburger-btn.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-btn.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(0.4rem, -0.4rem);
+}
+
+/* Mobile menu */
+.mobile-menu {
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: var(--white);
+    width: 100%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    z-index: 999;
+    flex-direction: column;
+    padding: 0 !important;
+}
+
+.mobile-menu.active {
+    visibility: visible !important;
+    height: auto !important;
+    overflow: visible !important;
+    display: flex;
+    padding: 1rem 0 !important;
+}
+
+.mobile-menu a,
+.mobile-menu button {
+    padding: 0.75rem 1.5rem;
+    color: var(--dark-blue);
+    text-decoration: none;
+    font-weight: 500;
+    border: none;
+    background: none;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+.mobile-menu a:hover,
+.mobile-menu button:hover {
+    background-color: #f0f0f0;
+    color: var(--turquoise);
+}
+
+.mobile-menu .dropdown-menu {
+    display: flex !important;
+    position: static;
+    flex-direction: column;
+    background-color: #f9f9f9;
+    border: none;
+    box-shadow: none;
+    min-width: auto;
+    padding: 0;
+    margin-left: 1rem;
+}
+
+.mobile-menu .dropdown-menu a {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+}
+
+/* Mobile menu links */
+.mobile-menu-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.mobile-menu-links > li {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.mobile-menu-links > li:last-child {
+    border-bottom: none;
+}
+
+.mobile-menu-links a {
+    display: block;
+    padding: 1rem 1.5rem;
+    color: var(--dark-blue);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.3s, color 0.3s;
+    font-size: 0.95rem;
+}
+
+.mobile-menu-links a:active {
+    background-color: #f0f0f0;
+    color: var(--turquoise);
+}
+
+/* Mobile dropdown */
+.mobile-dropdown {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.mobile-dropdown:last-child {
+    border-bottom: none;
+}
+
+.mobile-dropdown-btn {
+    display: block;
+    width: 100%;
+    padding: 1rem 1.5rem;
+    background: none;
+    border: none;
+    color: var(--dark-blue);
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.3s, color 0.3s;
+    font-size: 0.95rem;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.mobile-dropdown-btn:hover {
+    background-color: #f0f0f0;
+    color: var(--turquoise);
+}
+
+.mobile-dropdown-btn.active {
+    color: var(--turquoise);
+}
+
+.mobile-dropdown-menu {
+    display: none !important;
+    flex-direction: column;
+    background-color: #f9f9f9;
+    padding: 0;
+}
+
+.mobile-dropdown-menu.active {
+    display: flex !important;
+}
+
+.mobile-dropdown-menu a {
+    padding: 0.75rem 1.5rem 0.75rem 3rem;
+    font-size: 0.85rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.mobile-dropdown-menu a:last-child {
+    border-bottom: none;
+}
+
+/* Media queries for mobile */
+@media (max-width: 768px) {
+    .hamburger-btn {
+        display: flex !important;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0.5rem;
+        flex-direction: column;
+        gap: 0.35rem;
+        flex-shrink: 0;
+        margin-left: auto;
+    }
+
+    .hamburger-btn span {
+        width: 1.5rem;
+        height: 2px;
+        background-color: var(--dark-blue);
+        transition: all 0.3s;
+        display: block;
+    }
+
+    .hamburger-btn.active span:nth-child(1) {
+        transform: rotate(45deg) translate(0.5rem, 0.5rem);
+    }
+
+    .hamburger-btn.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger-btn.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(0.35rem, -0.35rem);
+    }
+
+    /* Mobile menu (dropdown) */
+    .mobile-menu {
+        visibility: visible !important;
+        height: auto !important;
+        overflow: visible !important;
+        display: none;
+        background-color: var(--white);
+        border-top: 1px solid var(--blue-gray);
+        padding: 1rem 0 !important;
+        animation: slideDown 0.3s ease-out;
+    }
+
+    .mobile-menu.active {
+        visibility: visible !important;
+        height: auto !important;
+        overflow: visible !important;
+        display: block;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Mobile menu links */
+    .mobile-menu-links {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .mobile-menu-links > li {
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .mobile-menu-links > li:last-child {
+        border-bottom: none;
+    }
+
+    .mobile-menu-links a {
+        display: block;
+        padding: 1rem 1.5rem;
+        color: var(--dark-blue);
+        text-decoration: none;
+        font-weight: 500;
+        transition: background-color 0.3s, color 0.3s;
+        font-size: 0.95rem;
+    }
+
+    .mobile-menu-links a:active {
+        background-color: #f0f0f0;
+        color: var(--turquoise);
+    }
+}
